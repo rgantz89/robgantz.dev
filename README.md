@@ -35,6 +35,11 @@ flowchart LR
 | CloudWatch + SNS | Alarms email me if the site is down, the checker stops reporting, security headers go missing, or the certificate is within 21 days of expiry. |
 | AWS Budgets | Emails me if monthly spend heads past $5. |
 
+## Home page graphics
+
+- **Edge globe and map** ([`globe.js`](site/globe.js)): a WebGL globe that unrolls into a flat map of the cities where CloudFront has edge locations, from AWS's published list. It reads which edge served the page from CloudFront's own `x-amz-cf-pop` and `x-cache` response headers, times three small requests to the edge for a round-trip figure, and draws the path from the S3 origin in us-east-1. Nothing about the visitor is looked up or stored. It stops drawing once it's still and respects reduced motion.
+- **Stack diagram** ([`iso.js`](site/iso.js)): an isometric SVG of the whole AWS stack, no libraries. Each block shows what it does and the Terraform behind it, trimmed from [`infra/terraform/`](infra/terraform/).
+
 ## Change risk playground
 
 [`/change-risk-playground.html`](https://robgantz.dev/change-risk-playground.html) is an interactive, browser-only demo of how my change governance platform screens network changes: site lockdowns, cross-team conflicts, maintenance windows, and missing documentation, then a risk-ranked worklist. All data is synthetic. The rules engine in [`playground.js`](site/playground.js) is pure JavaScript with unit tests in [`tests/`](tests/playground.test.js), and deploys are blocked if they fail.
@@ -102,3 +107,5 @@ The existing infrastructure was originally built by hand and imported into Terra
 ## Credits
 
 Fonts: [Geist and Geist Mono](https://github.com/vercel/geist-font) by Vercel, under the SIL Open Font License 1.1 ([`licenses/Geist-OFL.txt`](licenses/Geist-OFL.txt)).
+
+3D: [three.js](https://github.com/mrdoob/three.js) r128, self-hosted at [`site/vendor/three.min.js`](site/vendor/three.min.js), under the MIT License (header kept in the file). Map outlines: [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas), public domain.
