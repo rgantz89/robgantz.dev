@@ -202,6 +202,26 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
 @media (max-width:600px){.iso-legend,.iso-tip{display:none}.iso-scene{overflow-x:auto;-webkit-overflow-scrolling:touch}.iso-scene svg{width:640px;max-width:none}.iso-scene::after{content:'Swipe to pan';position:sticky;left:0;display:block;padding:0 0 10px 14px;font:500 11px 'Geist Mono',monospace;color:#6B7E96;letter-spacing:.06em}}
 
 
+/* --- Engineering beyond the code --- */
+.bc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.bc-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3.4vw,30px);border-radius:24px;border:1px solid #1C3150;background:radial-gradient(420px circle at 0% 0%,rgba(var(--bc-rgb),.10),transparent 55%),linear-gradient(180deg,#0F1D31 0%,#0A1525 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 60px -30px rgba(0,0,0,.8);overflow:hidden}
+.bc-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--bc),transparent 70%);opacity:.8}
+.bc-head{display:flex;align-items:center;justify-content:space-between}
+.bc-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--bc);background:rgba(var(--bc-rgb),.10);border:1px solid rgba(var(--bc-rgb),.35);box-shadow:0 0 24px -6px rgba(var(--bc-rgb),.5)}
+.bc-k{font-family:'Geist Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bc)}
+.bc-t{margin:0;font-size:1.375rem;font-weight:700;letter-spacing:-.02em;color:#fff}
+.bc-d{margin:0;font-size:1rem;line-height:1.55;color:#B8C6D6}
+.bc-list{margin:0;padding:0;list-style:none;display:grid;gap:10px;flex:1}
+.bc-list li{position:relative;padding-left:22px;font-size:.9375rem;line-height:1.55;color:#9FB0C3}
+.bc-list li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:5px;border-left:2px solid var(--bc);border-bottom:2px solid var(--bc);transform:rotate(-45deg)}
+.bc-life{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.bc-life::before{content:"";position:absolute;left:10%;right:10%;top:6px;height:2px;background:linear-gradient(90deg,rgba(var(--bc-rgb),.25),var(--bc),rgba(var(--bc-rgb),.25))}
+.bc-life li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:.6875rem;color:#C9D6E3;letter-spacing:.02em;text-align:center}
+.bc-life li::before{content:"";width:14px;height:14px;border-radius:50%;background:#0A1525;border:2px solid var(--bc);box-shadow:0 0 12px rgba(var(--bc-rgb),.6);position:relative;z-index:1}
+.bc-proof{display:flex;align-items:baseline;gap:12px;padding-top:16px;border-top:1px solid #1C3150}
+.bc-proof-v{flex:none;font-weight:800;font-size:1.75rem;letter-spacing:-.03em;color:var(--bc);font-variant-numeric:tabular-nums}
+.bc-proof-l{font-size:.8125rem;line-height:1.45;color:#8597AC}
+
 </style>
 </head>
 <body>
@@ -253,7 +273,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
             </div>
           </div>
           <h1 class="rise2" style="margin: 0; font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 0.98; letter-spacing: -0.05em; color: #FFFFFF">I automate the <span class="gtext">manual work</span> out of operations.</h1>
-          <p class="rise3" style="margin: 0; font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); line-height: 1.6; color: #9FB0C3; max-width: 560px">Systems Engineer with 13 years in network operations at Charter Communications. My Python, SQL, and GitLab CI/CD automation helped move my department from analyst to engineering titles in 2025.</p>
+          <p class="rise3" style="margin: 0; font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); line-height: 1.6; color: #9FB0C3; max-width: 560px">Systems Engineer with 13 years in network operations at Charter Communications. I built, and now run, the platform my department uses to screen hundreds of network changes a day. That automation helped move my department from analyst to engineering titles in 2025.</p>
           <div class="rise4" style="display: flex; flex-wrap: wrap; gap: 12px">
             <a href="#work" class="btn-p" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #22D3EE; color: #04121F; text-decoration: none; font-weight: 600; box-shadow: 0 12px 34px -12px rgba(34,211,238,0.7)">See my work <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
             <a href="#contact" class="btn-s" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid #2A4060; color: #FFFFFF; text-decoration: none; font-weight: 500; background: rgba(13,26,46,0.6)">Get in touch</a>
@@ -261,7 +281,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
           <div class="rise4" style="display: flex; flex-wrap: wrap; gap: 14px 28px; padding-top: 10px; border-top: 1px solid #16273F">
             <div style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 1.25rem; color: #FFFFFF">13 yrs</span><span style="font-size: 0.8125rem; color: #8597AC">network operations</span></div>
             <div style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 1.25rem; color: #FFFFFF">GitLab CI/CD</span><span style="font-size: 0.8125rem; color: #8597AC">every release tested</span></div>
-            <div style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 1.25rem; color: #FFFFFF">Sole developer</span><span style="font-size: 0.8125rem; color: #8597AC">governance platform</span></div>
+            <div style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 1.25rem; color: #FFFFFF">Sole developer</span><span style="font-size: 0.8125rem; color: #8597AC">and owner, governance platform</span></div>
           </div>
         </div>
 
@@ -328,7 +348,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
           <div class="reveal" style="transition-delay: 0ms; background: radial-gradient(520px circle at var(--mx, -1000px) var(--my, -1000px), rgba(34,211,238,0.07), transparent 42%), linear-gradient(180deg, #0F1D31 0%, #0A1525 100%); border: 1px solid #1C3150; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px -30px rgba(0,0,0,0.8); flex: 1 1 340px; min-width: 0; border-radius: 24px; padding: clamp(20px, 3vw, 26px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
             <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px">
               <span style="font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: #FFFFFF; font-variant-numeric: tabular-nums; font-size: 2.75rem"><span data-count="62">62</span><span style="color: #6F8299; font-size: 1.6rem; font-weight: 600">/101</span></span>
-              <span style="font-size: 0.9375rem; color: #9FB0C3">past outages caught when I replayed them through the platform</span>
+              <span style="font-size: 0.9375rem; color: #9FB0C3">past change-caused outages caught when I replayed them through the platform</span>
             </div>
             <div class="donut-wrap" style="display: flex"><svg role="img" aria-label="Ring chart: 62 of 101 past outages caught, about 61 percent" viewBox="0 0 150 150" width="150" height="150" style="flex: 0 0 auto"><defs><linearGradient id="rg-donut" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"></stop><stop offset="100%" stop-color="#3B82F6"></stop></linearGradient><filter id="rg-dglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter></defs><circle cx="75" cy="75" r="69" fill="none" stroke="#1A2E48" stroke-width="1" stroke-dasharray="2 5"></circle><circle cx="75" cy="75" r="56" fill="none" stroke="#16273F" stroke-width="14"></circle><circle class="ring-donut" pathLength="100" stroke-dasharray="61.4 100" cx="75" cy="75" r="56" fill="none" stroke="url(#rg-donut)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 75 75)" filter="url(#rg-dglow)"></circle><circle cx="75" cy="75" r="40" fill="#0B1729"></circle><text x="75" y="81" text-anchor="middle" font-family="Geist, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF" letter-spacing="-1">61%</text><text x="75" y="97" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#8597AC">caught</text></svg></div></div>
           <div class="reveal" style="transition-delay: 120ms; background: radial-gradient(520px circle at var(--mx, -1000px) var(--my, -1000px), rgba(34,211,238,0.07), transparent 42%), linear-gradient(180deg, #0F1D31 0%, #0A1525 100%); border: 1px solid #1C3150; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px -30px rgba(0,0,0,0.8); flex: 1 1 340px; min-width: 0; border-radius: 24px; padding: clamp(20px, 3vw, 26px); display: flex; flex-direction: column; gap: 16px">
@@ -361,7 +381,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
       </div>
       <a href="change-governance.html" class="reveal gb tilt" style="transition-delay: 80ms; background: radial-gradient(520px circle at var(--mx, -1000px) var(--my, -1000px), rgba(34,211,238,0.07), transparent 42%), linear-gradient(180deg, #0F1D31 0%, #0A1525 100%); border: 1px solid #1C3150; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px -30px rgba(0,0,0,0.8); border-radius: 28px; padding: clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(24px, 4vw, 44px); text-decoration: none; color: inherit">
         <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-          <span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(74,222,128,0.12); color: #4ADE80; white-space: nowrap">Sole developer · in production</span>
+          <span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(74,222,128,0.12); color: #4ADE80; white-space: nowrap">Sole developer and owner · in production</span>
           <h3 style="margin: 0; font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.06; letter-spacing: -0.035em; color: #FFFFFF">Change governance platform</h3>
           <p style="margin: 0; font-size: 1.0625rem; color: #9FB0C3">A Python rules engine that 15 change approvers rely on. It screens every network change before approval, reads every attachment, and flags conflicts between teams.</p>
           <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; padding: 5px 10px; border-radius: 999px; border: 1px solid #2A4060; color: #C9D6E3; white-space: nowrap">Python</span><span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; padding: 5px 10px; border-radius: 999px; border: 1px solid #2A4060; color: #C9D6E3; white-space: nowrap">SQL Server</span><span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; padding: 5px 10px; border-radius: 999px; border: 1px solid #2A4060; color: #C9D6E3; white-space: nowrap">GitLab CI/CD</span><span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; padding: 5px 10px; border-radius: 999px; border: 1px solid #2A4060; color: #C9D6E3; white-space: nowrap">Playwright</span><span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; padding: 5px 10px; border-radius: 999px; border: 1px solid #2A4060; color: #C9D6E3; white-space: nowrap">OCR</span></div>
@@ -472,56 +492,68 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
       </div>
     </section>
     </div>
-    <section aria-labelledby="approach-h" style="position: relative; isolation: isolate; max-width: 1200px; margin: 0 auto; padding-left: clamp(16px, 4vw, 24px); padding-right: clamp(16px, 4vw, 24px); padding-top: clamp(80px, 11vw, 128px); display: flex; flex-direction: column; gap: 40px">
+    <section id="beyond" data-nav="beyond" aria-labelledby="beyond-h" style="position: relative; isolation: isolate; max-width: 1200px; margin: 0 auto; padding-left: clamp(16px, 4vw, 24px); padding-right: clamp(16px, 4vw, 24px); padding-top: clamp(80px, 11vw, 128px); display: flex; flex-direction: column; gap: 40px">
       <div aria-hidden="true" style="position: absolute; z-index: -1; top: 4%; left: -22%; width: 70%; height: 90%; border-radius: 50%; background: radial-gradient(closest-side, rgba(99,102,241,0.11), rgba(99,102,241,0)); pointer-events: none"></div>
       <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
         <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
           <div style="display: flex; align-items: center; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase">
             <span style="color: #22D3EE">03</span>
             <span aria-hidden="true" style="width: 28px; height: 1px; background: #2A4060"></span>
-            <span style="color: #8597AC">How I work</span>
+            <span style="color: #8597AC">Engineering beyond the code</span>
           </div>
-          <h2 id="approach-h" style="margin: 0; font-weight: 800; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.04; letter-spacing: -0.04em; color: #FFFFFF"><span class="w"><span style="transition-delay: 0ms">I</span></span> <span class="w"><span style="transition-delay: 55ms">look</span></span> <span class="w"><span style="transition-delay: 110ms">for</span></span> <span class="w"><span style="transition-delay: 165ms">the</span></span> <span class="w"><span style="transition-delay: 220ms">system</span></span> <span class="w"><span style="transition-delay: 275ms">behind</span></span> <span class="w"><span style="transition-delay: 330ms">the</span></span> <span class="w"><span style="transition-delay: 385ms">symptom</span></span></h2>
+          <h2 id="beyond-h" style="margin: 0; font-weight: 800; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.04; letter-spacing: -0.04em; color: #FFFFFF">I find the problem, build the fix, and own what I build</h2>
         </div>
-        <p style="margin: 0; font-size: 1.0625rem; color: #9FB0C3; max-width: 560px">Most operations problems are connection problems: data that never meets, steps that repeat, warnings that show up before the outage. That is where I start.</p>
+        <p style="margin: 0; font-size: 1.0625rem; color: #9FB0C3; max-width: 520px">Code is the middle of the job. Before it comes finding the problem worth solving. After it comes running the platform, fixing it fast, and getting people to rely on it.</p>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
-        <div class="reveal" style="transition-delay: 0ms; background: radial-gradient(520px circle at var(--mx, -1000px) var(--my, -1000px), rgba(34,211,238,0.07), transparent 42%), linear-gradient(180deg, #0F1D31 0%, #0A1525 100%); border: 1px solid #1C3150; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px -30px rgba(0,0,0,0.8); border-radius: 24px; padding: clamp(22px, 3.4vw, 30px); display: flex; flex-direction: column; gap: 18px">
-          <div class="hide-mob" style="border-radius: 16px; background: #081325; border: 1px solid #16273F; padding: 16px 18px"><svg role="img" aria-label="Diagram: tickets, attachments, topology, maintenance calendars and impact data all feeding one decision" viewBox="0 0 280 124" width="100%" style="display: block"><path class="draw" pathLength="1" style="transition-delay: 0ms" d="M70,22 C140,22 140,62 140,62" stroke="#2B5A78" stroke-width="1.6" fill="none"></path><path class="draw" pathLength="1" style="transition-delay: 120ms" d="M70,62 C140,62 140,62 140,62" stroke="#2B5A78" stroke-width="1.6" fill="none"></path><path class="draw" pathLength="1" style="transition-delay: 240ms" d="M70,102 C140,102 140,62 140,62" stroke="#2B5A78" stroke-width="1.6" fill="none"></path><path class="draw" pathLength="1" style="transition-delay: 360ms" d="M210,22 C140,22 140,62 140,62" stroke="#2B5A78" stroke-width="1.6" fill="none"></path><path class="draw" pathLength="1" style="transition-delay: 480ms" d="M210,102 C140,102 140,62 140,62" stroke="#2B5A78" stroke-width="1.6" fill="none"></path><g class="pop" style="transition-delay: 200ms"><circle cx="70" cy="22" r="4" fill="#0B1729" stroke="#22D3EE" stroke-width="1.6"></circle><text x="10" y="25.5" text-anchor="start" font-family="Geist Mono, monospace" font-size="10" fill="#9FB0C3">Tickets</text></g><g class="pop" style="transition-delay: 290ms"><circle cx="70" cy="62" r="4" fill="#0B1729" stroke="#22D3EE" stroke-width="1.6"></circle><text x="10" y="65.5" text-anchor="start" font-family="Geist Mono, monospace" font-size="10" fill="#9FB0C3">Attachments</text></g><g class="pop" style="transition-delay: 380ms"><circle cx="70" cy="102" r="4" fill="#0B1729" stroke="#22D3EE" stroke-width="1.6"></circle><text x="10" y="105.5" text-anchor="start" font-family="Geist Mono, monospace" font-size="10" fill="#9FB0C3">Topology</text></g><g class="pop" style="transition-delay: 470ms"><circle cx="210" cy="22" r="4" fill="#0B1729" stroke="#22D3EE" stroke-width="1.6"></circle><text x="270" y="25.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="#9FB0C3">Calendars</text></g><g class="pop" style="transition-delay: 560ms"><circle cx="210" cy="102" r="4" fill="#0B1729" stroke="#22D3EE" stroke-width="1.6"></circle><text x="270" y="105.5" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="#9FB0C3">Impact</text></g><g class="pop" style="transition-delay: 700ms"><circle cx="140" cy="62" r="17" fill="url(#rg-sys)"></circle><circle cx="140" cy="62" r="23" fill="none" stroke="#22D3EE" stroke-opacity="0.3"></circle><path d="M133 62.5l4.5 4.5 9-9" stroke="#04121F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g><defs><radialGradient id="rg-sys" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#A5F3FC"></stop><stop offset="100%" stop-color="#0EA5E9"></stop></radialGradient></defs></svg></div>
-          <div style="display: flex; flex-direction: column; gap: 8px">
-            <span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3EE">Systems thinking</span>
-            <h3 style="margin: 0; font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; color: #FFFFFF">See the whole chain</h3>
-            <p style="margin: 0; color: #9FB0C3">I map how tickets, documents, network topology, maintenance calendars, and impact data affect each other, then build one tool that connects them instead of five that don't.</p>
+
+      <div class="bc-grid">
+        <article class="reveal bc-card" style="--bc: #22D3EE; --bc-rgb: 34,211,238; transition-delay: 0ms">
+          <div class="bc-head">
+            <span class="bc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="3" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9"/><path d="M14 12h7"/><path d="M18 9l3 3-3 3"/></svg></span>
+            <span class="bc-k">Pillar 01</span>
           </div>
-          <div style="margin-top: auto; display: flex; gap: 10px; align-items: flex-start; padding-top: 14px; border-top: 1px solid #1A2D47; font-size: 0.875rem; color: #C9D6E3">
-            <span style="flex: 0 0 auto; display: inline-flex; color: #4ADE80; padding-top: 2px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-            <span>The governance platform joins all five sources into a single decision per change.</span>
+          <h3 class="bc-t">Operational transformation</h3>
+          <p class="bc-d">Find where time and risk leak out of a process, then turn it into something that runs on its own.</p>
+          <ul class="bc-list">
+            <li>Mapped how tickets, attachments, network topology, maintenance calendars, and impact data fit together, then built one check that joins them for every change.</li>
+            <li>Replaced the manual pre-approval review with automated screening across hundreds of changes a day.</li>
+            <li>Conflict detection flags overlapping maintenance windows across teams before anyone approves.</li>
+          </ul>
+          <div class="bc-proof"><span class="bc-proof-v">~2 hrs</span><span class="bc-proof-l">saved per analyst, per day, by conflict detection. It earned a Charter Champions Award.</span></div>
+        </article>
+
+        <article class="reveal bc-card" style="--bc: #A78BFA; --bc-rgb: 167,139,250; transition-delay: 90ms">
+          <div class="bc-head">
+            <span class="bc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+            <span class="bc-k">Pillar 02</span>
           </div>
-        </div>
-        <div class="reveal" style="transition-delay: 120ms; background: radial-gradient(520px circle at var(--mx, -1000px) var(--my, -1000px), rgba(34,211,238,0.07), transparent 42%), linear-gradient(180deg, #0F1D31 0%, #0A1525 100%); border: 1px solid #1C3150; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px -30px rgba(0,0,0,0.8); border-radius: 24px; padding: clamp(22px, 3.4vw, 30px); display: flex; flex-direction: column; gap: 18px">
-          <div class="hide-mob" style="border-radius: 16px; background: #081325; border: 1px solid #16273F; padding: 16px 18px"><svg role="img" aria-label="Timeline of events where three matching events are highlighted and linked as one repeating pattern" viewBox="0 0 280 124" width="100%" style="display: block"><line x1="6" x2="274" y1="96" y2="96" stroke="#22385A"></line><rect class="grow" style="transition-delay: 0ms" x="9" y="70" width="10" height="26" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 40ms" x="27.6" y="62" width="10" height="34" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 80ms" x="46.2" y="74" width="10" height="22" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 120ms" x="64.8" y="48" width="10" height="48" rx="2.5" fill="url(#rg-pat)"></rect><rect class="grow" style="transition-delay: 160ms" x="83.4" y="66" width="10" height="30" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 200ms" x="102" y="70" width="10" height="26" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 240ms" x="120.6" y="58" width="10" height="38" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 280ms" x="139.2" y="72" width="10" height="24" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 320ms" x="157.8" y="48" width="10" height="48" rx="2.5" fill="url(#rg-pat)"></rect><rect class="grow" style="transition-delay: 360ms" x="176.4" y="64" width="10" height="32" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 400ms" x="195" y="68" width="10" height="28" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 440ms" x="213.6" y="60" width="10" height="36" rx="2.5" fill="#1E3350"></rect><rect class="grow" style="transition-delay: 480ms" x="232.2" y="48" width="10" height="48" rx="2.5" fill="url(#rg-pat)"></rect><rect class="grow" style="transition-delay: 520ms" x="250.8" y="66" width="10" height="30" rx="2.5" fill="#1E3350"></rect><path class="draw" pathLength="1" style="transition-delay: 600ms" d="M69.8,40 Q116.3,14 162.8,40 Q200,14 237.2,40" stroke="#FBBF24" stroke-width="1.6" fill="none"></path><circle class="pop" style="transition-delay: 900ms" cx="69.8" cy="40" r="3.2" fill="#FBBF24"></circle><circle class="pop" style="transition-delay: 900ms" cx="162.8" cy="40" r="3.2" fill="#FBBF24"></circle><circle class="pop" style="transition-delay: 900ms" cx="237.2" cy="40" r="3.2" fill="#FBBF24"></circle><text class="fade" x="140" y="116" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#8597AC">same signature, three times</text><defs><linearGradient id="rg-pat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE68A"></stop><stop offset="100%" stop-color="#D97706"></stop></linearGradient></defs></svg></div>
-          <div style="display: flex; flex-direction: column; gap: 8px">
-            <span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3EE">Pattern recognition</span>
-            <h3 style="margin: 0; font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; color: #FFFFFF">Spot the repeat before it costs</h3>
-            <p style="margin: 0; color: #9FB0C3">I look for signatures: two changes on the same ring in the same window, the same failure showing up across outages, the same manual step done every day.</p>
+          <h3 class="bc-t">Platform ownership</h3>
+          <p class="bc-d">Take an application from idea to production, then keep it reliable and keep making it better.</p>
+          <ol class="bc-life" aria-label="Lifecycle I cover: idea, build, ship, operate, improve">
+            <li>Idea</li><li>Build</li><li>Ship</li><li>Operate</li><li>Improve</li>
+          </ol>
+          <ul class="bc-list">
+            <li>Sole developer and owner in practice: I design, build, test, deploy, and support it.</li>
+            <li>2,000+ automated tests gate every release through GitLab CI/CD.</li>
+            <li>Designed the AWS target architecture for moving my dashboards off a laptop and onto EC2, S3, and CloudFront.</li>
+          </ul>
+          <div class="bc-proof"><span class="bc-proof-v">&lt; 1 hr</span><span class="bc-proof-l">when a check missed a flag, the tested fix was in production within the hour.</span></div>
+        </article>
+
+        <article class="reveal bc-card" style="--bc: #F59E0B; --bc-rgb: 245,158,11; transition-delay: 180ms">
+          <div class="bc-head">
+            <span class="bc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.7 7.7L6.3 15.8M13.3 7.7l4.4 8.1M7.5 18h9"/></svg></span>
+            <span class="bc-k">Pillar 03</span>
           </div>
-          <div style="margin-top: auto; display: flex; gap: 10px; align-items: flex-start; padding-top: 14px; border-top: 1px solid #1A2D47; font-size: 0.875rem; color: #C9D6E3">
-            <span style="flex: 0 0 auto; display: inline-flex; color: #4ADE80; padding-top: 2px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-            <span>Conflict detection flags overlapping maintenance windows across teams before anyone approves.</span>
-          </div>
-        </div>
-        <div class="reveal" style="transition-delay: 240ms; background: radial-gradient(520px circle at var(--mx, -1000px) var(--my, -1000px), rgba(34,211,238,0.07), transparent 42%), linear-gradient(180deg, #0F1D31 0%, #0A1525 100%); border: 1px solid #1C3150; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px -30px rgba(0,0,0,0.8); border-radius: 24px; padding: clamp(22px, 3.4vw, 30px); display: flex; flex-direction: column; gap: 18px">
-          <div class="hide-mob" style="border-radius: 16px; background: #081325; border: 1px solid #16273F; padding: 16px 18px"><svg role="img" aria-label="Bar comparison: about two hours a day of manual conflict checking per analyst, replaced by an automated run" viewBox="0 0 280 124" width="100%" style="display: block"><defs><linearGradient id="rg-auto" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0E7490"></stop><stop offset="100%" stop-color="#67E8F9"></stop></linearGradient></defs><text x="0" y="24" font-family="Geist Mono, monospace" font-size="10" fill="#8597AC">manual check, per analyst</text><rect x="0" y="32" width="280" height="16" rx="8" fill="#16273F"></rect><rect class="growx" style="transform-box: fill-box" x="0" y="32" width="252" height="16" rx="8" fill="#3A506E"></rect><text class="fade" x="244" y="44" text-anchor="end" font-family="Geist, sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF5">~2 hrs / day</text><text x="0" y="78" font-family="Geist Mono, monospace" font-size="10" fill="#8597AC">automated run</text><rect x="0" y="86" width="280" height="16" rx="8" fill="#16273F"></rect><rect class="growx" style="transform-box: fill-box; transition-delay: 400ms" x="0" y="86" width="26" height="16" rx="8" fill="url(#rg-auto)"></rect><text class="fade" x="36" y="98" font-family="Geist, sans-serif" font-size="10.5" font-weight="600" fill="#67E8F9">runs on its own</text></svg></div>
-          <div style="display: flex; flex-direction: column; gap: 8px">
-            <span style="font-family: 'Geist Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3EE">Automation</span>
-            <h3 style="margin: 0; font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; color: #FFFFFF">Turn the repeat into a run</h3>
-            <p style="margin: 0; color: #9FB0C3">Once a pattern is clear, I write it down as rules and tests so it runs on its own and stays right as the network changes.</p>
-          </div>
-          <div style="margin-top: auto; display: flex; gap: 10px; align-items: flex-start; padding-top: 14px; border-top: 1px solid #1A2D47; font-size: 0.875rem; color: #C9D6E3">
-            <span style="flex: 0 0 auto; display: inline-flex; color: #4ADE80; padding-top: 2px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-            <span>Conflict-detection automation saved each analyst about 2 hours a day and earned a Charter Champions Award.</span>
-          </div>
-        </div>
+          <h3 class="bc-t">Engineering leadership</h3>
+          <p class="bc-d">Work across teams, fit the solution to what the business needs, and get people to adopt it.</p>
+          <ul class="bc-list">
+            <li>Built around how 15 change approvers actually review, so they cover more tickets and spend their time on the changes that could cause outages.</li>
+            <li>One shared set of checks across every team's changes, so teams see each other's work before it collides.</li>
+            <li>Shaped the dashboards around what approvers and coordinators asked for, including a review queue ranked for each coordinator.</li>
+          </ul>
+          <div class="bc-proof"><span class="bc-proof-v">2025</span><span class="bc-proof-l">my department moved from analyst to engineering titles, in part on the strength of this automation.</span></div>
+        </article>
       </div>
     </section>
     <section id="stack" data-nav="stack" aria-labelledby="stack-h" style="position: relative; isolation: isolate; max-width: 1200px; margin: 0 auto; padding-left: clamp(16px, 4vw, 24px); padding-right: clamp(16px, 4vw, 24px); padding-top: clamp(80px, 11vw, 128px); display: flex; flex-direction: column; gap: 28px">
