@@ -222,6 +222,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
 .bc-proof-v{flex:none;font-weight:800;font-size:1.75rem;letter-spacing:-.03em;color:var(--bc);font-variant-numeric:tabular-nums}
 .bc-proof-l{font-size:.8125rem;line-height:1.45;color:#8597AC}
 
+/* --- Off the clock --- */
+.otc-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px}
+.otc-card{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,3vw,26px);border-radius:20px;border:1px solid #1C3150;background:linear-gradient(180deg,#0E1B2E 0%,#0A1525 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.otc-main{background:radial-gradient(380px circle at 100% 0%,rgba(34,211,238,.09),transparent 60%),linear-gradient(180deg,#0F1D31 0%,#0A1525 100%)}
+.otc-k{font-family:'Geist Mono',monospace;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:#22D3EE}
+.otc-t{margin:0;font-size:1.125rem;font-weight:700;letter-spacing:-.01em;color:#fff}
+.otc-d{margin:0;font-size:.9375rem;line-height:1.55;color:#9FB0C3}
+.otc-stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:4px}
+.otc-stats div{display:flex;flex-direction:column}
+.otc-stats b{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.otc-stats span{font-size:.75rem;color:#8597AC}
+.otc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.otc-chips span{font-family:'Geist Mono',monospace;font-size:.6875rem;padding:4px 9px;border-radius:999px;border:1px solid #22385A;color:#C9D6E3;background:rgba(19,36,59,.6)}
+@media (max-width:900px){.otc-grid{grid-template-columns:1fr 1fr}.otc-main{grid-column:1/-1}}
+@media (max-width:600px){.otc-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -766,6 +782,38 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
           <div class="gb" style="background: radial-gradient(520px circle at var(--mx, -1000px) var(--my, -1000px), rgba(34,211,238,0.07), transparent 42%), linear-gradient(180deg, #0F1D31 0%, #0A1525 100%); border: 1px solid #1C3150; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px -30px rgba(0,0,0,0.8); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 0.8125rem; color: #22D3EE">2025 – Present</span><h3 style="margin: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: #FFFFFF">Systems Engineer II</h3><p style="margin: 0; font-size: 0.9375rem; color: #C9D6E3">Build and run the change governance platform. Own its CI/CD pipeline, test suite, and security hardening, and designed its AWS target architecture.</p><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(34,211,238,0.12); color: #22D3EE">retitled in 2025</span></div>
         </li>
       </ol>
+    </section>
+    <section id="off-the-clock" data-nav="off" aria-labelledby="otc-h" style="max-width: 1200px; margin: 0 auto; padding-left: clamp(16px, 4vw, 24px); padding-right: clamp(16px, 4vw, 24px); padding-top: clamp(72px, 9vw, 104px); display: flex; flex-direction: column; gap: 24px">
+      <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 40px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8597AC">Off the clock</span>
+          <h2 id="otc-h" style="margin: 0; font-weight: 800; font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.03em; color: #FFFFFF">I play video games and build things</h2>
+        </div>
+        <p style="margin: 0; font-size: 1rem; color: #9FB0C3; max-width: 460px">Most of what I build at work lives behind a company login. These are mine.</p>
+      </div>
+      <div class="otc-grid">
+        <article class="reveal otc-card otc-main">
+          <span class="otc-k">Desktop app · side project</span>
+          <h3 class="otc-t">A dashboard I run at home</h3>
+          <p class="otc-d">A Windows app with a Flask backend inside a frameless PyWebView window and a tray icon. Seven background jobs keep ten live feeds current, from weather and calendar to network ping and router bandwidth, with SQLite for history and the Claude API for reading documents.</p>
+          <div class="otc-stats">
+            <div><b>131</b><span>tests</span></div>
+            <div><b>12k</b><span>lines of Python</span></div>
+            <div><b>3</b><span>Python versions in CI</span></div>
+          </div>
+          <div class="otc-chips"><span>Flask</span><span>PyWebView</span><span>APScheduler</span><span>SQLite</span><span>Claude API</span><span>GitLab CI</span></div>
+        </article>
+        <article class="reveal otc-card" style="transition-delay: 80ms">
+          <span class="otc-k">Old hardware</span>
+          <h3 class="otc-t">Giving an old phone a new job</h3>
+          <p class="otc-d">Experimenting with a retired Galaxy Note 20 as a Flask server through Termux.</p>
+        </article>
+        <article class="reveal otc-card" style="transition-delay: 160ms">
+          <span class="otc-k">This site</span>
+          <h3 class="otc-t">Run like production</h3>
+          <p class="otc-d">Terraform, Lambda health checks every 5 minutes, and a globe that shows which AWS edge served you. <a href="infrastructure-as-code.html" class="navlink" style="color: #67E8F9; text-decoration: none">How it's built →</a></p>
+        </article>
+      </div>
     </section>
   </main>
 
