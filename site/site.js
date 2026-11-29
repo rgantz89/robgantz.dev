@@ -33,7 +33,7 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
     var links = document.querySelectorAll('[data-nav-link]');
-    var map = { work: 'work', experience: 'exp', skills: 'skills', contact: 'contact' };
+    var map = { work: 'work', stack: 'stack', experience: 'exp', skills: 'skills', contact: 'contact' };
     var navIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
