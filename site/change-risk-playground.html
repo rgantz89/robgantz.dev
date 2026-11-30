@@ -156,6 +156,15 @@ footer a{color:#8597AC;text-decoration:none}footer a:hover{color:#fff}
 @media (max-width:980px){.pg-grid,.pg-grid2{grid-template-columns:1fr}.after{grid-template-columns:1fr}}
 @media (max-width:700px){.pg-metrics{grid-template-columns:repeat(2,1fr)}.pg{padding:16px 14px 20px;border-radius:18px}.pg-metric .v{font-size:1.9rem}.pg-form{grid-template-columns:1fr}.pg-checks{grid-template-columns:1fr}.pg-ring{width:220px;height:220px}.pg-ring svg{width:220px;height:220px}header.top nav{gap:14px}}
 @media (prefers-reduced-motion:reduce){.pg-halo{animation:none}.pg-ring circle,.track .seg{transition:none}}
+
+/* --- Page transitions (browsers that support cross-document View Transitions) --- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .2s ease-in both; }
+  ::view-transition-new(root) { animation: vt-in .32s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+}
 </style>
 </head>
 <body>
@@ -290,5 +299,6 @@ footer a{color:#8597AC;text-decoration:none}footer a:hover{color:#fff}
 </div>
 <script src="playground.js" defer></script>
 <script data-goatcounter="https://robgantzdev.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
+<script src="palette.js" defer></script>
 </body>
 </html>

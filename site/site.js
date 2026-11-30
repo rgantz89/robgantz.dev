@@ -67,7 +67,7 @@
   var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   if (fine && !reduce) {
     document.addEventListener('pointermove', function (e) {
-      var el = e.target.closest && e.target.closest('[style*="--mx"], .gb');
+      var el = e.target.closest && e.target.closest('[style*="--mx"], .gb, .spot');
       if (!el) return;
       var r = el.getBoundingClientRect();
       el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
@@ -127,6 +127,15 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Landing: live local time next to the location
+  var tWrap = document.getElementById('ld-time-wrap'), tEl = document.getElementById('ld-time');
+  if (tWrap && tEl && window.Intl) {
+    var tzFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    var tick = function () { tEl.textContent = tzFmt.format(new Date()); };
+    tick(); tWrap.hidden = false;
+    setInterval(tick, 15000);
+  }
 
   // Landing: keep the top nav out of the way until the visitor scrolls past most of the first screen
   var landing = document.getElementById('landing');

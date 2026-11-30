@@ -116,6 +116,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
 .float-card{font-size:.92em}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rise,.rise2,.rise3,.rise4,.swap,.bar-in,.drop,.rp,.fi,.late,.late2{animation:none}.ld{animation:none;stroke-dasharray:none;stroke-dashoffset:0}.lift,.lift:hover{transform:none !important}}
+
+/* --- Page transitions (browsers that support cross-document View Transitions) --- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .2s ease-in both; }
+  ::view-transition-new(root) { animation: vt-in .32s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+}
 </style>
 </head>
 <body>
@@ -862,5 +871,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
   </footer>
 </div>
 <script src="site.js" defer></script><script data-goatcounter="https://robgantzdev.goatcounter.com/count" defer src="https://gc.zgo.at/count.js"></script>
+<script src="palette.js" defer></script>
 </body>
 </html>
