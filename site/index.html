@@ -226,9 +226,94 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
 .otc-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
 .otc-main{grid-row:span 2}
 .otc-shot{display:block;margin:-4px -4px 6px;border-radius:14px;overflow:hidden;border:1px solid #1C3150;box-shadow:0 18px 40px -20px rgba(0,0,0,.9)}
-.otc-shot img{display:block;width:100%;height:auto;transition:transform .4s ease}
-.otc-shot:hover img{transform:scale(1.02)}
-@media (prefers-reduced-motion:reduce){.otc-shot img{transition:none}}
+/* --- Dashboard illustration (scales with its card) --- */
+.dm{container-type:inline-size;position:relative;background:#030508}
+.dm-in{font-size:calc(100cqw / 78);padding:1.1em;display:grid;gap:.8em;color:#C9D6E3;font-family:Geist,system-ui,sans-serif;line-height:1.3;background:radial-gradient(50em 22em at 85% -8%,rgba(34,211,238,.10),transparent 60%),radial-gradient(40em 20em at 0% 100%,rgba(16,185,129,.06),transparent 60%),#030508}
+.dm b{font-weight:600;color:#E6EDF5}
+.dm-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.6em;padding:.2em .2em .9em;border-bottom:1px solid rgba(34,211,238,.25);box-shadow:0 1px 0 rgba(34,211,238,.08)}
+.dm-brand{display:flex;align-items:center;gap:.8em}
+.dm-brand b{display:block;font-size:1.5em;letter-spacing:.06em;color:#22D3EE;text-transform:uppercase;font-weight:800}
+.dm-brand small{display:block;font-size:.85em;color:#6B7E96;margin-top:.15em}
+.dm-badge{width:2.6em;height:2.6em;display:grid;place-items:center;border:1px solid rgba(34,211,238,.6);border-radius:.4em;color:#22D3EE;font-weight:800;font-size:1.2em;background:rgba(34,211,238,.08);box-shadow:0 0 1.2em rgba(34,211,238,.25),inset 0 0 .8em rgba(34,211,238,.12)}
+.dm-quote{margin:0;font-size:.95em;font-style:italic;color:#5FD3EA;text-align:center}
+.dm-quote span{display:block;font-style:normal;color:#6B7E96;font-size:.9em;margin-top:.2em}
+.dm-clock{text-align:right}
+.dm-clock b{display:block;font-size:2.8em;font-weight:500;letter-spacing:.02em;color:#fff;line-height:1}
+.dm-clock b small{font-size:.45em;color:#C9D6E3}
+.dm-clock span{font-size:.95em;color:#A3E635;letter-spacing:.08em;text-transform:uppercase}
+.dm-p{background:linear-gradient(180deg,rgba(18,32,52,.72),rgba(8,14,24,.9));border:1px solid rgba(95,140,185,.2);border-radius:.9em;padding:.9em 1em;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.dm-ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7em}
+.dm-h{font-size:1em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5FD3EA}
+.dm-sub{font-size:.85em;color:#6B7E96}
+.dm-lime{color:#A3E635!important}
+.dm-weather{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.6em}
+.dm-now{display:flex;align-items:center;gap:.9em}
+.dm-now .dm-ic{width:3.6em;height:3.6em;color:#D7E2EE;filter:drop-shadow(0 0 .6em rgba(200,220,240,.25))}
+.dm-now b{display:block;font-size:3em;font-weight:700;line-height:1}
+.dm-now span{font-size:.95em;color:#8597AC}
+.dm-fcs{display:flex;gap:.5em;justify-content:center}
+.dm-fc{display:flex;flex-direction:column;align-items:center;gap:.35em;padding:.6em .8em;border:1px solid rgba(95,140,185,.16);border-radius:.6em;background:rgba(10,20,34,.6);min-width:5.4em}
+.dm-fc span{font-size:.75em;color:#6B7E96;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.dm-fc-hi span{color:#E6EDF5}
+.dm-fc b{font-size:.95em}
+.dm-ic{width:1.6em;height:1.6em;color:#C9D6E3}
+.dm-ic-sun{color:#FACC15;filter:drop-shadow(0 0 .4em rgba(250,204,21,.6))}
+.dm-ic-moon{color:#E6EDF5}
+.dm-meta{list-style:none;margin:0;padding:0;text-align:right;font-size:.85em;color:#6B7E96;display:grid;gap:.25em}
+.dm-cols{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+.dm-col{display:grid;gap:.8em;align-content:start}
+.dm-bar{height:.45em;border-radius:1em;background:rgba(95,140,185,.14);overflow:hidden}
+.dm-bar i{display:block;height:100%;border-radius:1em}
+.dm-bar-lime i{background:#A3E635;box-shadow:0 0 .8em rgba(163,230,53,.7)}
+.dm-bar-cyan i{background:#38BDF8;box-shadow:0 0 .8em rgba(56,189,248,.7)}
+.dm-bar-amber i{background:#FACC15;box-shadow:0 0 .8em rgba(250,204,21,.6)}
+.dm-rain{display:grid;grid-template-columns:repeat(7,1fr);margin-top:.8em}
+.dm-drop{display:flex;flex-direction:column;align-items:center;gap:.35em;font-size:.8em;color:#6B7E96}
+.dm-drop i{width:1.4em;height:1.4em;border:.12em solid rgba(125,211,252,.45);border-radius:0 50% 50% 50%;transform:rotate(45deg);background:linear-gradient(to top,#7DD3FC calc(var(--f)*100%),transparent 0)}
+.dm-drop i.on{border-color:#7DD3FC;box-shadow:0 0 .8em rgba(125,211,252,calc(var(--f)*.9))}
+.dm-drop em{font-style:normal;font-size:.9em;color:#8597AC}
+.dm-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.3em}
+.dm-day{display:flex;flex-direction:column;align-items:center;gap:.25em;padding:.45em .1em;border-radius:.5em;min-width:0}
+.dm-day span{font-size:.75em;letter-spacing:.06em;text-transform:uppercase;color:#6B7E96}
+.dm-day > b{font-size:.95em;color:#8597AC;font-weight:500}
+.dm-today{background:rgba(34,211,238,.10);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35)}
+.dm-today span,.dm-today > b{color:#E6EDF5}
+.dm-day p{margin:0;width:100%;font-size:.68em;line-height:1.25;text-align:center;padding:.3em .15em;border-radius:.35em;background:rgba(34,211,238,.10);border-left:.2em solid #22D3EE;color:#C9D6E3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dm-day p em{display:block;font-style:normal;color:#5FD3EA}
+.dm-day p.dm-none{background:none;border:0;color:#3B4C63}
+.dm-gauges{display:grid;gap:.55em}
+.dm-gauges > div,.dm-bw > div{display:grid;grid-template-columns:3em 1fr 8.5em;align-items:center;gap:.7em;font-size:.85em}
+.dm-gauges span,.dm-bw span{color:#8597AC;text-transform:uppercase;letter-spacing:.05em;font-size:.9em}
+.dm-gauges b,.dm-bw b{text-align:right;font-variant-numeric:tabular-nums}
+.dm-procs{margin-top:.8em;border-top:1px solid rgba(95,140,185,.14);padding-top:.5em}
+.dm-row{display:grid;grid-template-columns:1fr 4em 5em;font-size:.8em;padding:.32em 0;border-bottom:1px solid rgba(95,140,185,.08);font-variant-numeric:tabular-nums}
+.dm-row span:not(:first-child){text-align:right}
+.dm-rowh{color:#6B7E96;text-transform:uppercase;letter-spacing:.06em;font-size:.72em}
+.dm-graph{display:block;width:100%;height:11.5em;overflow:visible}
+.dm-l{fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke}
+.dm-l-cyan{stroke:#7DD3FC;filter:drop-shadow(0 0 3px rgba(125,211,252,.8))}
+.dm-l-lime{stroke:#A3E635;filter:drop-shadow(0 0 3px rgba(163,230,53,.8))}
+.dm-dot-cyan{fill:#7DD3FC;filter:drop-shadow(0 0 4px #7DD3FC)}
+.dm-dot-lime{fill:#A3E635;filter:drop-shadow(0 0 4px #A3E635)}
+.dm-legend{display:flex;gap:1.2em;font-size:.82em;color:#C9D6E3;margin:.5em 0 .8em}
+.dm-legend i{display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em}
+.dm-lime-bg{background:#A3E635}.dm-cyan-bg{background:#7DD3FC}
+.dm-loss{margin-left:auto;color:#6B7E96}
+.dm-bw{display:grid;gap:.5em}
+.dm-now span{display:block}
+.dm-tick{display:grid;grid-template-columns:6em 1fr 7.5em;align-items:center;gap:1em;padding:.45em 0;border-bottom:1px solid rgba(95,140,185,.08)}
+.dm-tick:last-child{border-bottom:0}
+.dm-tick b{display:block;font-size:.95em}
+.dm-tick span{font-size:.75em;color:#6B7E96}
+.dm-tick svg{width:100%;height:2.4em;overflow:visible}
+.dm-px{text-align:right}
+.dm-up{color:#A3E635!important}.dm-down{color:#F87171!important}
+.dm-l-red{stroke:#F87171;filter:drop-shadow(0 0 3px rgba(248,113,113,.7))}
+.dm-usage{display:flex;align-items:baseline;gap:.6em;margin-bottom:.6em}
+.dm-usage b{font-size:1.8em;font-weight:700}
+.dm-usage span{font-size:.82em;color:#6B7E96}
+.otc-note{margin:-2px 0 2px;font-size:.75rem;color:#6B7E96}
+
 .otc-card{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,3vw,26px);border-radius:20px;border:1px solid #1C3150;background:linear-gradient(180deg,#0E1B2E 0%,#0A1525 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
 .otc-main{background:radial-gradient(380px circle at 100% 0%,rgba(34,211,238,.09),transparent 60%),linear-gradient(180deg,#0F1D31 0%,#0A1525 100%)}
 .otc-k{font-family:'Geist Mono',monospace;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:#22D3EE}
@@ -798,7 +883,69 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
       </div>
       <div class="otc-grid">
         <article class="reveal otc-card otc-main">
-          <a class="otc-shot" href="assets/dashboard.webp" target="_blank" rel="noopener"><img src="assets/dashboard.webp" width="1600" height="899" loading="lazy" decoding="async" alt="Screenshot of my desktop dashboard: weather forecast, rainfall, calendar, server health, and network latency panels. Network name blurred."></a>
+          <div class="otc-shot dm" role="img" aria-label="Illustration of my desktop dashboard with sample data: weather forecast, rainfall, calendar, system health with running processes, and a network latency graph.">
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+              <symbol id="dm-cloud" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7 18z" fill="currentColor"/></symbol>
+              <symbol id="dm-moon" viewBox="0 0 24 24"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15 7 7 0 0 1-5-15z" fill="currentColor"/></symbol>
+              <symbol id="dm-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+            </defs></svg>
+            <div class="dm-in">
+              <div class="dm-top">
+                <div class="dm-brand"><span class="dm-badge">D</span><div><b>Daily Dashboard</b><small>Updated just now</small></div></div>
+                <p class="dm-quote">"The sculptor produces the beautiful statue by chipping away such parts of the marble block as are not needed." <span>Elbert Hubbard</span></p>
+                <div class="dm-clock"><b>6:13<small> PM</small></b><span>Sunday · Nov 29</span></div>
+              </div>
+              <div class="dm-p dm-weather">
+                <div class="dm-now"><svg class="dm-ic dm-ic-cloud" viewBox="0 0 24 24" aria-hidden="true"><use href="#dm-cloud"/></svg><div><b>41°F</b><span>Overcast · Feels like 31°</span><span>St. Charles, MO</span></div></div>
+                <div class="dm-fcs"><div class="dm-fc dm-fc-hi"><span>Overnight</span><svg class="dm-ic dm-ic-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#dm-moon"/></svg><b>32°</b></div><div class="dm-fc dm-fc-hi"><span>Tomorrow AM</span><svg class="dm-ic dm-ic-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#dm-sun"/></svg><b>36°</b></div><div class="dm-fc"><span>Mon</span><svg class="dm-ic dm-ic-cloud" viewBox="0 0 24 24" aria-hidden="true"><use href="#dm-cloud"/></svg><b>44°</b></div><div class="dm-fc"><span>Tue</span><svg class="dm-ic dm-ic-cloud" viewBox="0 0 24 24" aria-hidden="true"><use href="#dm-cloud"/></svg><b>56°</b></div><div class="dm-fc"><span>Wed</span><svg class="dm-ic dm-ic-cloud" viewBox="0 0 24 24" aria-hidden="true"><use href="#dm-cloud"/></svg><b>62°</b></div><div class="dm-fc"><span>Thu</span><svg class="dm-ic dm-ic-cloud" viewBox="0 0 24 24" aria-hidden="true"><use href="#dm-cloud"/></svg><b>63°</b></div></div>
+                <ul class="dm-meta"><li>Humidity <b>86%</b></li><li>Wind <b>28 mph NW</b></li><li>UV <b class="dm-lime">0 Low</b></li><li>High 47° · Low 35°</li></ul>
+              </div>
+              <div class="dm-cols">
+                <div class="dm-col">
+                  <div class="dm-p">
+                    <div class="dm-ph"><span class="dm-h">Rainfall</span><span class="dm-sub"><b class="dm-lime">2.71"</b> / 1.00" goal</span></div>
+                    <div class="dm-bar dm-bar-lime"><i style="width:100%"></i></div>
+                    <div class="dm-rain"><div class="dm-drop"><span>Sun</span><i style="--f:0.17" class="on"></i><em>0.24"</em></div><div class="dm-drop"><span>Mon</span><i style="--f:0.00" class=""></i><em>&nbsp;</em></div><div class="dm-drop"><span>Tue</span><i style="--f:0.00" class=""></i><em>&nbsp;</em></div><div class="dm-drop"><span>Wed</span><i style="--f:0.17" class="on"></i><em>0.24"</em></div><div class="dm-drop"><span>Thu</span><i style="--f:0.99" class="on"></i><em>1.39"</em></div><div class="dm-drop"><span>Fri</span><i style="--f:0.00" class=""></i><em>&nbsp;</em></div><div class="dm-drop"><span>Sat</span><i style="--f:0.00" class=""></i><em>&nbsp;</em></div></div>
+                  </div>
+                  <div class="dm-p">
+                    <div class="dm-ph"><span class="dm-h">Calendar</span><span class="dm-sub">Next 7 days</span></div>
+                    <div class="dm-cal"><div class="dm-day dm-today"><span>Sun</span><b>29</b><p class="dm-none">·</p></div><div class="dm-day"><span>Mon</span><b>30</b><p><em>9:00</em>Standup</p></div><div class="dm-day"><span>Tue</span><b>1</b><p><em>4:30</em>Oil change</p></div><div class="dm-day"><span>Wed</span><b>2</b><p><em>9:00</em>Standup</p></div><div class="dm-day"><span>Thu</span><b>3</b><p><em>7:00</em>Trash night</p></div><div class="dm-day"><span>Fri</span><b>4</b><p><em>8:00</em>Game night</p></div><div class="dm-day"><span>Sat</span><b>5</b><p class="dm-none">·</p></div></div>
+                  </div>
+                  <div class="dm-p">
+                    <div class="dm-ph"><span class="dm-h">Watchlist</span><span class="dm-sub">24h</span></div>
+                    <div class="dm-tick"><div><b>BTC</b><span>Bitcoin</span></div><svg viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 26.0 L5.2 24.7 L10.4 20.6 L15.7 20.0 L20.9 19.0 L26.1 17.5 L31.3 18.9 L36.5 17.9 L41.7 16.0 L47.0 12.9 L52.2 15.0 L57.4 15.5 L62.6 17.6 L67.8 14.4 L73.0 12.1 L78.3 14.5 L83.5 10.1 L88.7 5.8 L93.9 3.8 L99.1 2.0 L104.3 3.6 L109.6 6.2 L114.8 5.1 L120.0 7.4" class="dm-l dm-l-lime"/></svg><div class="dm-px"><b>$97,412</b><span class="dm-up">+1.8%</span></div></div>
+                    <div class="dm-tick"><div><b>HBAR</b><span>Hedera</span></div><svg viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 2.0 L5.2 5.9 L10.4 7.4 L15.7 10.8 L20.9 15.0 L26.1 16.4 L31.3 13.6 L36.5 11.7 L41.7 10.2 L47.0 13.1 L52.2 13.4 L57.4 15.9 L62.6 19.2 L67.8 23.0 L73.0 26.0 L78.3 23.1 L83.5 21.0 L88.7 19.1 L93.9 17.2 L99.1 20.4 L104.3 22.6 L109.6 22.1 L114.8 20.8 L120.0 18.5" class="dm-l dm-l-red"/></svg><div class="dm-px"><b>$0.2814</b><span class="dm-down">-0.6%</span></div></div>
+                  </div>
+                  <div class="dm-p">
+                    <div class="dm-ph"><span class="dm-h">Claude API</span><span class="dm-sub">This month</span></div>
+                    <div class="dm-usage"><b>$4.12</b><span>of $20.00 budget · 1.3M tokens</span></div>
+                    <div class="dm-bar dm-bar-cyan"><i style="width:21%"></i></div>
+                  </div>
+                </div>
+                <div class="dm-col">
+                  <div class="dm-p">
+                    <div class="dm-ph"><span class="dm-h">System health</span><span class="dm-sub">Uptime <b>17d 16h</b></span></div>
+                    <div class="dm-gauges">
+                      <div><span>CPU</span><div class="dm-bar dm-bar-cyan"><i style="width:40%"></i></div><b>40%</b></div>
+                      <div><span>RAM</span><div class="dm-bar dm-bar-amber"><i style="width:85%"></i></div><b>13.1 / 15.5 GB</b></div>
+                      <div><span>Disk</span><div class="dm-bar dm-bar-amber"><i style="width:88%"></i></div><b>27 GB free</b></div>
+                    </div>
+                    <div class="dm-procs"><div class="dm-row dm-rowh"><span>Process</span><span>CPU</span><span>Mem</span></div><div class="dm-row"><span>chrome.exe</span><span>6.4%</span><span>1.2 GB</span></div><div class="dm-row"><span>python.exe</span><span>3.1%</span><span>182 MB</span></div><div class="dm-row"><span>Code.exe</span><span>2.0%</span><span>640 MB</span></div><div class="dm-row"><span>Discord.exe</span><span>0.8%</span><span>310 MB</span></div><div class="dm-row"><span>steam.exe</span><span>0.3%</span><span>220 MB</span></div></div>
+                  </div>
+                  <div class="dm-p">
+                    <div class="dm-ph"><span class="dm-h">Network</span><span class="dm-sub">Home-5G · 866 / 390 Mbps</span></div>
+                    <svg class="dm-graph" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0.0 42.0 C7.7 42.0 7.7 43.9 15.4 43.9 C23.1 43.9 23.1 45.2 30.8 45.2 C38.5 45.2 38.5 45.8 46.2 45.8 C53.8 45.8 53.8 44.8 61.5 44.8 C69.2 44.8 69.2 43.9 76.9 43.9 C84.6 43.9 84.6 39.8 92.3 39.8 C100.0 39.8 100.0 37.7 107.7 37.7 C115.4 37.7 115.4 32.9 123.1 32.9 C130.8 32.9 130.8 28.1 138.5 28.1 C146.2 28.1 146.2 32.7 153.8 32.7 C161.5 32.7 161.5 36.5 169.2 36.5 C176.9 36.5 176.9 39.9 184.6 39.9 C192.3 39.9 192.3 40.4 200.0 40.4 C207.7 40.4 207.7 41.4 215.4 41.4 C223.1 41.4 223.1 41.1 230.8 41.1 C238.5 41.1 238.5 38.6 246.2 38.6 C253.8 38.6 253.8 37.2 261.5 37.2 C269.2 37.2 269.2 32.6 276.9 32.6 C284.6 32.6 284.6 22.7 292.3 22.7 C300.0 22.7 300.0 14.1 307.7 14.1 C315.4 14.1 315.4 21.3 323.1 21.3 C330.8 21.3 330.8 34.7 338.5 34.7 C346.2 34.7 346.2 38.1 353.8 38.1 C361.5 38.1 361.5 41.4 369.2 41.4 C376.9 41.4 376.9 41.6 384.6 41.6 C392.3 41.6 392.3 41.9 400.0 41.9 C407.7 41.9 407.7 43.8 415.4 43.8 C423.1 43.8 423.1 41.3 430.8 41.3 C438.5 41.3 438.5 40.1 446.2 40.1 C453.8 40.1 453.8 40.9 461.5 40.9 C469.2 40.9 469.2 40.0 476.9 40.0 C484.6 40.0 484.6 38.8 492.3 38.8 C500.0 38.8 500.0 41.3 507.7 41.3 C515.4 41.3 515.4 41.5 523.1 41.5 C530.8 41.5 530.8 42.0 538.5 42.0 C546.2 42.0 546.2 38.0 553.8 38.0 C561.5 38.0 561.5 37.1 569.2 37.1 C576.9 37.1 576.9 38.7 584.6 38.7 C592.3 38.7 592.3 41.7 600.0 41.7" class="dm-l dm-l-cyan"/><path d="M0.0 70.8 C7.7 70.8 7.7 72.6 15.4 72.6 C23.1 72.6 23.1 73.1 30.8 73.1 C38.5 73.1 38.5 73.8 46.2 73.8 C53.8 73.8 53.8 73.4 61.5 73.4 C69.2 73.4 69.2 71.4 76.9 71.4 C84.6 71.4 84.6 69.9 92.3 69.9 C100.0 69.9 100.0 70.2 107.7 70.2 C115.4 70.2 115.4 68.1 123.1 68.1 C130.8 68.1 130.8 66.2 138.5 66.2 C146.2 66.2 146.2 63.1 153.8 63.1 C161.5 63.1 161.5 59.2 169.2 59.2 C176.9 59.2 176.9 64.4 184.6 64.4 C192.3 64.4 192.3 69.1 200.0 69.1 C207.7 69.1 207.7 71.1 215.4 71.1 C223.1 71.1 223.1 70.0 230.8 70.0 C238.5 70.0 238.5 70.1 246.2 70.1 C253.8 70.1 253.8 69.3 261.5 69.3 C269.2 69.3 269.2 67.6 276.9 67.6 C284.6 67.6 284.6 67.2 292.3 67.2 C300.0 67.2 300.0 66.9 307.7 66.9 C315.4 66.9 315.4 66.3 323.1 66.3 C330.8 66.3 330.8 68.4 338.5 68.4 C346.2 68.4 346.2 67.7 353.8 67.7 C361.5 67.7 361.5 62.9 369.2 62.9 C376.9 62.9 376.9 59.1 384.6 59.1 C392.3 59.1 392.3 65.4 400.0 65.4 C407.7 65.4 407.7 70.1 415.4 70.1 C423.1 70.1 423.1 71.4 430.8 71.4 C438.5 71.4 438.5 69.0 446.2 69.0 C453.8 69.0 453.8 61.3 461.5 61.3 C469.2 61.3 469.2 56.1 476.9 56.1 C484.6 56.1 484.6 60.4 492.3 60.4 C500.0 60.4 500.0 68.4 507.7 68.4 C515.4 68.4 515.4 70.8 523.1 70.8 C530.8 70.8 530.8 72.9 538.5 72.9 C546.2 72.9 546.2 73.5 553.8 73.5 C561.5 73.5 561.5 72.3 569.2 72.3 C576.9 72.3 576.9 71.9 584.6 71.9 C592.3 71.9 592.3 70.9 600.0 70.9" class="dm-l dm-l-lime"/>
+                      <circle cx="600.0" cy="41.7" r="3.5" class="dm-dot-cyan"/><circle cx="600.0" cy="70.9" r="3.5" class="dm-dot-lime"/>
+                    </svg>
+                    <div class="dm-legend"><span><i class="dm-lime-bg"></i>Gateway 4 ms</span><span><i class="dm-cyan-bg"></i>Google 37 ms</span><span class="dm-loss">2% loss</span></div>
+                    <div class="dm-bw"><div><span>Down</span><div class="dm-bar dm-bar-lime"><i style="width:78%"></i></div><b>24.0 Mbps</b></div><div><span>Up</span><div class="dm-bar dm-bar-cyan"><i style="width:9%"></i></div><b>0.8 Mbps</b></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="otc-note">Illustration with sample data. The real app runs on my desktop.</p>
           <span class="otc-k">Desktop app · side project</span>
           <h3 class="otc-t">A dashboard I run at home</h3>
           <p class="otc-d">A Windows app with a Flask backend inside a frameless PyWebView window and a tray icon. Seven background jobs keep ten live feeds current, from weather and calendar to network ping and router bandwidth, with SQLite for history and the Claude API for reading documents.</p>
