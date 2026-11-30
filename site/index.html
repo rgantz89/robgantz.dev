@@ -422,7 +422,11 @@ body.on-landing .site-hdr:focus-within{transform:none;opacity:1}
 .spot{position:relative}
 .spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(460px circle at var(--mx,-1000px) var(--my,-1000px),rgba(34,211,238,.09),transparent 45%);opacity:0;transition:opacity .35s ease}
 .spot:hover::after{opacity:1}
-.ld-loc{display:inline-flex;align-items:center;gap:4px}
+.ld-hello small.ld-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;font-size:.875rem;line-height:1.4;font-weight:400;color:#8597AC;margin-top:6px}
+.ld-meta > span{display:inline-flex;align-items:center;gap:5px;font-size:inherit;line-height:inherit}
+.ld-meta > span + span::before{content:"·";color:#4B5E78;margin-right:3px}
+.ld-meta > span[hidden]{display:none}
+@media (max-width:560px){.ld-meta > #ld-time-wrap{flex-basis:100%}.ld-meta > #ld-time-wrap::before{content:none}}
 .ld-loc svg{color:#22D3EE;flex:none}
 .ld-time{color:#C9D6E3;font-variant-numeric:tabular-nums}
 </style>
@@ -468,7 +472,7 @@ body.on-landing .site-hdr:focus-within{transform:none;opacity:1}
         <div class="ld-text">
           <div class="rise ld-hello">
             <img src="assets/headshot.webp" alt="" width="56" height="56" class="ld-avatar">
-            <p>Hi, I'm <span class="ld-name">Rob</span>.<small>Systems Engineer · <span class="ld-loc"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>St. Louis, MO</span><span id="ld-time-wrap" hidden> · <span class="ld-time" id="ld-time"></span></span></small></p>
+            <p>Hi, I'm <span class="ld-name">Rob</span>.<small class="ld-meta"><span>Systems Engineer</span><span class="ld-loc"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>St. Louis, MO</span><span id="ld-time-wrap" hidden><span class="ld-time" id="ld-time"></span></span></small></p>
           </div>
           <h1 class="rise2 ld-h1">I automate the <span class="gtext">manual work</span> out of operations.</h1>
           <div class="rise3 ld-cta">
