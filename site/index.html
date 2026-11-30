@@ -365,6 +365,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
 @keyframes tk-scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none;width:auto;justify-content:center}.tk-group{flex-wrap:wrap;justify-content:center;gap:14px 32px;padding:0 16px}.tk-group[aria-hidden]{display:none}.tk-wrap{-webkit-mask-image:none;mask-image:none}}
 
+/* --- 60-second version --- */
+.tl-card{position:relative;padding:clamp(22px,3.4vw,32px);border-radius:22px;border:1px solid #1C3150;background:radial-gradient(520px circle at 0% 0%,rgba(34,211,238,.08),transparent 60%),linear-gradient(180deg,#0F1D31 0%,#0A1525 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 60px -30px rgba(0,0,0,.8)}
+.tl-k{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#22D3EE}
+.tl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tl-rows{margin:18px 0 0;display:grid;gap:0}
+.tl-rows > div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-top:1px solid #16273F}
+.tl-rows > div:first-child{border-top:0;padding-top:6px}
+.tl-rows dt{font-family:'Geist Mono',monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#8597AC;padding-top:3px}
+.tl-rows dd{margin:0;font-size:clamp(1rem,1.5vw,1.125rem);line-height:1.55;color:#E6EDF5}
+.tl-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
+.tl-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #2A4060;color:#E6EDF5;text-decoration:none;font-weight:500;font-size:.9375rem}
+.tl-btn-p{background:#22D3EE;border-color:#22D3EE;color:#04121F;font-weight:600}
+.tl-link{color:#67E8F9;text-decoration:none;font-weight:500;font-size:.9375rem;margin-left:4px}
+.tl-btn:focus-visible,.tl-link:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+@media (max-width:640px){.tl-rows > div{grid-template-columns:1fr;gap:4px}}
+
 </style>
 </head>
 <body>
@@ -456,6 +472,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
       </div>
       </div>
     </section>
+    <section id="tldr" aria-labelledby="tldr-h" style="max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 64px) clamp(16px, 4vw, 24px) 0">
+      <div class="reveal tl-card">
+        <div class="tl-head">
+          <span class="tl-k"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>The 60-second version</span>
+          <h2 id="tldr-h" class="tl-sr">The 60-second version</h2>
+        </div>
+        <dl class="tl-rows">
+          <div><dt>What I do</dt><dd>I build and run the automation that screens network changes before they cause outages, and I run this site on AWS the same way.</dd></div>
+          <div><dt>Best proof</dt><dd>My platform replaced a manual pre-approval review across hundreds of changes a day. Replaying 101 past change-caused outages, it flagged the missed network in 62.</dd></div>
+          <div><dt>What's next</dt><dd>Reliability and platform engineering: the same work, at a bigger scale.</dd></div>
+        </dl>
+        <div class="tl-cta">
+          <a href="resume.pdf" class="tl-btn tl-btn-p" data-goatcounter-click="resume-download" data-goatcounter-title="Resume download">Download resume</a>
+          <a href="mailto:rob@robgantz.dev" class="tl-btn">rob@robgantz.dev</a>
+          <a href="#work" class="tl-link">See the work →</a>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="impact-h" style="position: relative; isolation: isolate; max-width: 1200px; margin: 0 auto; padding-left: clamp(16px, 4vw, 24px); padding-right: clamp(16px, 4vw, 24px); padding-top: clamp(80px, 11vw, 128px); display: flex; flex-direction: column; gap: 40px">
       <div aria-hidden="true" style="position: absolute; z-index: -1; top: 4%; right: -22%; width: 70%; height: 90%; border-radius: 50%; background: radial-gradient(closest-side, rgba(34,211,238,0.11), rgba(34,211,238,0)); pointer-events: none"></div>
       <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
