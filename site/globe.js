@@ -176,8 +176,19 @@ function init(info){
   document.getElementById('g-chips').innerHTML = chips.map(function(c){ return '<span class="'+c[0]+'">'+c[1]+'</span>'; }).join('');
   document.getElementById('g-edge-name').textContent = served ? served.name + ' (' + served.code + ')' : info.pop;
   canvas.setAttribute('aria-label', served
-    ? 'Globe showing that this page was served from the CloudFront edge in ' + served.name + ', connected to the site origin in AWS us-east-1.' + (info.example ? ' Example data.' : '')
+    ? 'Globe showing the path this page took: from the site origin in AWS us-east-1, to the CloudFront edge in ' + served.name + ', to you' + (info.ms != null ? ' (' + info.ms + ' ms round trip)' : '') + '.' + (info.example ? ' Example data.' : '')
     : 'Globe of CloudFront edge locations and the site origin in AWS us-east-1.');
+
+  // --- Last hop: your browser to the edge. "You" is a fixed node off the globe, not a location. ---
+  var NS = 'http://www.w3.org/2000/svg', hop = null;
+  if (served){
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'g-hop'); svg.setAttribute('aria-hidden', 'true');
+    function el(tag, cls){ var x = document.createElementNS(NS, tag); x.setAttribute('class', cls); svg.appendChild(x); return x; }
+    hop = {svg:svg, glow:el('path','g-hop-glow'), line:el('path','g-hop-line'), pk:el('circle','g-hop-pk'), lab:document.createElement('div'), c:[0,0]};
+    hop.pk.setAttribute('r', 3);
+    hop.lab.className = 'g-label g-you'; hop.lab.innerHTML = 'You' + (info.ms != null ? ' · <b>' + info.ms + ' ms</b>' : '');
+    stage.insertBefore(svg, document.getElementById('g-lab-origin')); stage.insertBefore(hop.lab, document.getElementById('g-lab-origin'));
+  }
 
   // --- View and rotation ---
   function viewFor(lat, lon){ return {ry: Math.PI/2 - (lon+180)*D, rx: lat*D*0.85}; }
@@ -237,8 +248,31 @@ function init(info){
   function place(label, local, show){
     var s = screenOf(local), w = label.offsetWidth, W = stage.clientWidth;
     label.style.left = s.x + 'px'; label.style.top = s.y + 'px';
-    if (label === labE) label.classList.toggle('flip', s.x - w - 18 < 0);
-    else label.classList.toggle('flip', s.x + w + 18 > W);
+    if (label === labE && hop){
+      var o = screenOf(pos(ORIGIN.lat, ORIGIN.lon, 1.01, m)), dirs = [[o.x - s.x, o.y - s.y], [hop.c[0] - s.x, hop.c[1] - s.y]].map(function(v){ var n = Math.hypot(v[0], v[1]) || 1; return [v[0]/n, v[1]/n]; });
+      var best = null;
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){
+        var fits = q[0] < 0 ? s.x - w - 18 > 0 : s.x + w + 18 < W;
+        var score = Math.max(dirs[0][0]*q[0] + dirs[0][1]*q[1], dirs[1][0]*q[0] + dirs[1][1]*q[1]) + (fits ? 0 : 9);
+        if (!best || score < best.score) best = {q:q, score:score};
+      });
+      var mid = s.x - w - 18 < 0 && s.x + w + 18 > W;   // too narrow either side: center it above or below
+      if (mid){ best.q = [0, (Math.max(-dirs[0][1], -dirs[1][1]) < Math.max(dirs[0][1], dirs[1][1])) ? -1 : 1]; }
+      label.classList.toggle('mid', mid); label.classList.toggle('flip', best.q[0] > 0); label.classList.toggle('below', best.q[1] > 0);
+    }
+    else if (label === labE) label.classList.toggle('flip', s.x - w - 18 < 0);
+    else if (served && !arcs){   // edge and origin share a spot: same side as the edge label, other row
+      var r = labE.classList.contains('flip'), dn = !labE.classList.contains('below'), md = labE.classList.contains('mid');
+      label.style.transform = 'translate(' + (md ? '-50%' : r ? '14px' : 'calc(-100% - 14px)') + ',' + (dn ? (md ? '60%' : '40%') : (md ? '-160%' : '-140%')) + ')';
+    }
+    else {
+      label.classList.toggle('flip', s.x + w + 18 > W); label.style.transform = '';
+      if (labE.style.opacity === '1'){   // still touching the edge label: lift the origin label above its dot
+        var A = label.getBoundingClientRect(), B = labE.getBoundingClientRect();
+        if (A.left < B.right && B.left < A.right && A.top < B.bottom && B.top < A.bottom)
+          label.style.transform = 'translate(' + (label.classList.contains('flip') ? 'calc(-100% - 14px)' : '14px') + ',-140%)';
+      }
+    }
     label.style.opacity = (show && s.facing > 0.25) ? 1 : 0;
   }
   function hover(e){
@@ -252,6 +286,24 @@ function init(info){
     if (Math.hypot(so.x-mx, so.y-my) < 10 && so.facing > 0.2) best = {s:so, t:'Origin · ' + ORIGIN.name};
     if (!best){ tip.hidden = true; return; }
     tip.textContent = best.t; tip.style.left = best.s.x + 'px'; tip.style.top = best.s.y + 'px'; tip.hidden = false;
+  }
+
+  function qpt(a, b, c, f){ var g = 1-f; return [g*g*a[0] + 2*g*f*b[0] + f*f*c[0], g*g*a[1] + 2*g*f*b[1] + f*f*c[1]]; }
+  function drawHop(eP, k, morphing, pk, t){
+    var W = stage.clientWidth, H = stage.clientHeight, s = screenOf(eP);
+    var show = !morphing && s.facing > 0.25 && k > 0;
+    var lx = Math.max(10, W*0.03), ly = Math.max(30, H*0.1);
+    hop.lab.style.left = lx + 'px'; hop.lab.style.top = ly + 'px';
+    var a = [s.x, s.y], c = hop.c = [lx + hop.lab.offsetWidth + 2, ly];
+    var b = [(a[0]+c[0])/2 + (a[1]-c[1])*0.18, Math.min(a[1], c[1]) - Math.abs(a[0]-c[0])*0.12];
+    // the part drawn so far, edge -> you (de Casteljau split at k)
+    var ab = [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k], end = qpt(a, b, c, k);
+    var d = 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' Q' + ab[0].toFixed(1) + ' ' + ab[1].toFixed(1) + ' ' + end[0].toFixed(1) + ' ' + end[1].toFixed(1);
+    hop.line.setAttribute('d', d); hop.glow.setAttribute('d', d);
+    hop.svg.style.opacity = show ? 1 : 0;
+    if (pk >= 0 && show){ var p = qpt(a, b, c, pk); hop.pk.setAttribute('cx', p[0]); hop.pk.setAttribute('cy', p[1]); hop.pk.style.opacity = Math.sin(pk*Math.PI); }
+    else hop.pk.style.opacity = 0;
+    hop.lab.style.opacity = (show && k >= 1) ? 1 : 0;
   }
 
   // --- Animation loop (stops when nothing is moving) ---
@@ -289,7 +341,7 @@ function init(info){
     var eP = served ? pos(served.lat, served.lon, 1.002, m) : null; if (servedDot) servedDot.position.copy(eP);
 
     // arc: draw in on load, swap between the two shapes during a morph
-    var drawP = reduce ? 1 : Math.max(0, Math.min(1, (t-1.6)/1.3));
+    var drawP = reduce ? 1 : Math.max(0, Math.min(1, (t-1.6)/1.3)), hopPk = -1;
     if (arcs){
       arcs.forEach(function(a, idx){
         var active = !morphing && ((idx === 0 && m === 0) || (idx === 1 && m === 1));
@@ -297,9 +349,14 @@ function init(info){
         var k = active ? ease(Math.min(drawP, reduce ? 1 : Math.min(1, since/0.7))) : 0;
         a.core.setDrawRange(0, Math.floor(a.core.index.count*k/6)*6); a.glow.setDrawRange(0, Math.floor(a.glow.index.count*k/6)*6);
       });
-      var pk = since < 3 ? (since-0.6)/1.2 : (t-3.0)/1.4, cur = arcs[m === 1 ? 1 : 0].curve;
-      if (since < 3 && pk > 1) pk = 2;
-      if (!reduce && !morphing && pk > 0 && pk < 2){ var f = pk % 1; packet.position.copy(cur.getPoint(f)); packet.material.opacity = Math.sin(f*Math.PI); }
+      var cyc = since < 3 ? (since-0.6)/2.0 : (t-3.0)/2.0, cur = arcs[m === 1 ? 1 : 0].curve;
+      if (since < 3 && cyc > 1) cyc = 2;
+      hopPk = -1;
+      if (!reduce && !morphing && cyc > 0 && cyc < 2){
+        var u = (cyc % 1)*2.0;
+        if (u < 1.3){ var f = u/1.3; packet.position.copy(cur.getPoint(f)); packet.material.opacity = Math.sin(f*Math.PI); }
+        else { packet.material.opacity = 0; hopPk = (u-1.3)/0.7; }
+      }
       else packet.material.opacity = 0;
     }
     // pulse ring at the serving edge
@@ -312,8 +369,9 @@ function init(info){
       else ring.material.opacity = 0;
     }
 
-    place(labO, oP, t > 1.4 && !morphing);
+    if (hop) drawHop(eP, reduce ? 1 : (since < 3 ? Math.max(0, Math.min(1, (since-0.7)/0.4)) : Math.max(0, Math.min(1, (t-2.9)/0.5))), morphing, hopPk, t);
     if (eP) place(labE, eP, t > 3.0 && !morphing); else labE.style.opacity = 0;
+    place(labO, oP, t > 1.4 && !morphing);
     if (t > 3.2) card.classList.add('show');
     renderer.render(scene, camera);
 

@@ -148,6 +148,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:3p
 .g-orb.is-map #g-canvas{cursor:default}
 .g-tip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 12px));pointer-events:none;white-space:nowrap;font-family:'Geist Mono',monospace;font-size:.75rem;padding:5px 9px;border-radius:8px;background:#E6EDF5;color:#04121F;box-shadow:0 8px 24px -8px rgba(0,0,0,.8)}
 .g-edge.flip{transform:translate(14px,-140%)}
+.g-hop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .25s}
+.g-hop-line{fill:none;stroke:#E6EDF5;stroke-width:1.5;stroke-dasharray:3 5;stroke-linecap:round;opacity:.85}
+.g-hop-glow{fill:none;stroke:#22D3EE;stroke-width:6;opacity:.12}
+.g-hop-pk{fill:#fff;opacity:0}
+.g-you{display:flex;align-items:center;gap:7px;border-color:rgba(230,237,245,.4);color:#E6EDF5;transform:translateY(-50%)}
+.g-you::before{content:"";width:7px;height:7px;border-radius:50%;background:#E6EDF5;box-shadow:0 0 0 3px rgba(230,237,245,.18)}
+.g-edge.below{transform:translate(calc(-100% - 14px),40%)}
+.g-edge.flip.below{transform:translate(14px,40%)}
+.g-edge.mid{transform:translate(-50%,-160%)}
+.g-edge.mid.below{transform:translate(-50%,60%)}
 .g-origin.flip{transform:translate(calc(-100% - 14px),10px)}
 .g-foot{font-size:.75rem;color:#6B7E96}
 
@@ -484,7 +494,7 @@ body.on-landing .site-hdr:focus-within{transform:none;opacity:1}
 
         <div class="rise3 g-wrap">
           <div class="g-orb" id="g-orb">
-            <canvas id="g-canvas" role="img" aria-label="3D globe showing the CloudFront edge location that served this page, connected to the site's origin in AWS us-east-1. Drag to rotate."></canvas>
+            <canvas id="g-canvas" role="img" aria-label="3D globe showing the path this page took: from the site's origin in AWS us-east-1, to the CloudFront edge location that served it, to you. Drag to rotate."></canvas>
             <div class="g-label g-origin" id="g-lab-origin">Origin · <b>us-east-1</b></div>
             <div class="g-label g-edge" id="g-lab-edge">Edge · <b id="g-edge-name">Chicago (ORD)</b></div>
             <div class="g-hint" id="g-hint">DRAG TO ROTATE</div>
