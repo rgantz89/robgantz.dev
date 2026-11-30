@@ -127,4 +127,16 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Landing: keep the top nav out of the way until the visitor scrolls past most of the first screen
+  var landing = document.getElementById('landing');
+  if (landing) {
+    var hdr = function () {
+      var limit = Math.min(landing.offsetHeight - 120, window.innerHeight * 0.6);
+      document.body.classList.toggle('on-landing', window.scrollY < limit);
+    };
+    window.addEventListener('scroll', hdr, { passive: true });
+    window.addEventListener('resize', hdr);
+    hdr();
+  }
 })();
