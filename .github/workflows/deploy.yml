@@ -29,7 +29,7 @@ jobs:
 
       # Nothing deploys if the playground's rules engine fails its tests.
       - name: Unit tests
-        run: node --test tests/playground.test.js
+        run: node --test tests/playground.test.js tests/html.test.js
 
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
