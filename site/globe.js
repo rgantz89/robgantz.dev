@@ -127,7 +127,7 @@ function init(info){
     var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(S), 3));
     var pts = new THREE.Points(geo, new THREE.PointsMaterial({size:size, map:DOT, color:color, transparent:true, opacity:opacity, alphaTest:.3, depthWrite:false}));
     globe.add(pts);
-    return {S:S, F:F, geo:geo, set:function(e){ var a=geo.attributes.position.array; for (var i=0;i<a.length;i++) a[i]=S[i]+(F[i]-S[i])*e; geo.attributes.position.needsUpdate=true; }};
+    return {S:S, F:F, geo:geo, mat:pts.material, size:size, set:function(e){ var a=geo.attributes.position.array; for (var i=0;i<a.length;i++) a[i]=S[i]+(F[i]-S[i])*e; geo.attributes.position.needsUpdate=true; }};
   }
   var landList = []; for (var i=0;i<LAND.length;i+=2) landList.push([LAND[i], LAND[i+1]]);
   var land = morphCloud(landList, 1.003, 0.032, 0x5fa8f5, .95);
@@ -195,14 +195,32 @@ function init(info){
   var focus = served ? sph(served.lat, served.lon, 1).add(sph(ORIGIN.lat, ORIGIN.lon, 1)).normalize() : sph(ORIGIN.lat, ORIGIN.lon, 1);
   var fLat = Math.asin(focus.y)/D, fLon = Math.atan2(focus.z, -focus.x)/D - 180;
   var target = viewFor(fLat, fLon);
-  var rot = reduce ? {ry:target.ry, rx:target.rx} : {ry:target.ry - 1.9, rx:0.15};
+  // Entrance: start close on the origin, fly the arc to the edge, then pull back to you. Once per visit.
+  var seen = false; try { seen = sessionStorage.getItem('rg-globe-intro') === '1'; sessionStorage.setItem('rg-globe-intro', '1'); } catch (e) {}
+  var cine = !reduce && !!served && !seen, INTRO = 3.4, Z0 = 2.5, ZF = 4.9;
+  function near(a, ref){ while (a - ref > Math.PI) a -= 2*Math.PI; while (ref - a > Math.PI) a += 2*Math.PI; return a; }
+  var vO = viewFor(ORIGIN.lat, ORIGIN.lon), path = [vO], lift = 0;
+  vO.rx = ORIGIN.lat*D;   // aim straight at the point while flying (the settled view tilts a little less)
+  if (cine && arcs){   // camera track over the arc, unwrapped so it never spins the long way round
+    var c0 = arcs[0].curve;
+    for (var pi_ = 1; pi_ <= 60; pi_++){
+      var q = c0.getPoint(pi_/60).normalize(), qLat = Math.asin(q.y)/D, v = viewFor(qLat, Math.atan2(q.z, -q.x)/D - 180);
+      v.rx = qLat*D;
+      v.ry = near(v.ry, path[path.length-1].ry); path.push(v);
+    }
+    lift = 0.2 + c0.v0.distanceTo(c0.v2)*0.9;   // rise with the arc so its head stays in frame
+  }
+  function along(f){ var x = f*(path.length-1), i = Math.min(path.length-2, Math.floor(x)), r = x - i; if (path.length < 2) return path[0]; return {ry:path[i].ry + (path[i+1].ry - path[i].ry)*r, rx:path[i].rx + (path[i+1].rx - path[i].rx)*r}; }
+  target.ry = near(target.ry, path[path.length-1].ry);
+  if (cine) camera.position.z = Z0;
+  var rot = reduce ? {ry:target.ry, rx:target.rx} : cine ? {ry:vO.ry, rx:vO.rx} : {ry:target.ry, rx:target.rx};
   var vel = {ry:0, rx:0}, dragging = false, userMoved = false, last = null;
   var view = 'globe', m = 0, mFrom = 0, mTo = 0, mStart = 0, rotAtMorph = null;
   var MORPH = 1.15;
 
   canvas.addEventListener('pointerdown', function(e){
     if (view !== 'globe' || m > 0.01) return;
-    dragging = true; userMoved = true; last = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId);
+    skipIntro(); dragging = true; userMoved = true; last = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId);
     document.getElementById('g-hint').style.opacity = 0; wake();
   });
   canvas.addEventListener('pointermove', function(e){
@@ -220,7 +238,7 @@ function init(info){
   var buttons = document.querySelectorAll('.g-views button');
   Array.prototype.forEach.call(buttons, function(b){
     b.addEventListener('click', function(){
-      var v = b.getAttribute('data-view'); if (v === view) return;
+      var v = b.getAttribute('data-view'); if (v === view) return; skipIntro();
       view = v; Array.prototype.forEach.call(buttons, function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       stage.classList.toggle('is-map', view === 'map');
       mFrom = m; mTo = view === 'map' ? 1 : 0; mStart = performance.now(); rotAtMorph = {ry:rot.ry, rx:rot.rx};
@@ -309,8 +327,25 @@ function init(info){
   // --- Animation loop (stops when nothing is moving) ---
   var ease = function(x){ return 1-Math.pow(1-x,3); };
   var easeIO = function(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; };
-  var t0 = performance.now(), introStart = {ry:rot.ry, rx:rot.rx}, running = true, settledAt = -1e9, wasMorphing = false;
-  function frame(now){
+  var clamp = function(x){ return Math.max(0, Math.min(1, x)); };
+  // repeat visits skip straight to the settled view
+  var t0 = performance.now() - (cine || reduce ? 0 : INTRO*1000), running = true, settledAt = -1e9, wasMorphing = false, shownMs = -1;
+  // the entrance waits until the globe is actually on screen (on phones it starts below the fold)
+  var waiting = cine && 'IntersectionObserver' in window;
+  if (waiting){
+    var io = new IntersectionObserver(function(es){
+      if (es[0].intersectionRatio >= 0.5){ io.disconnect(); waiting = false; t0 = performance.now(); wake(); }
+    }, {threshold:[0, 0.5]});
+    io.observe(stage);
+  }
+  function skipIntro(){
+    if (waiting){ waiting = false; if (io) io.disconnect(); }
+    if (!cine || (performance.now() - t0)/1000 >= INTRO) return;
+    t0 = performance.now() - INTRO*1000; rot.ry = target.ry; rot.rx = target.rx; camera.position.z = ZF;
+  }
+  function frame(){
+    var now = performance.now();
+    if (waiting) t0 = now;
     var t = reduce ? 99 : (now - t0)/1000;
     // morph progress
     if (!reduce && m !== mTo){ var p = Math.min(1, (now - mStart)/1000/MORPH); m = mFrom + (mTo - mFrom)*easeIO(p); if (p >= 1) m = mTo; }
@@ -319,10 +354,15 @@ function init(info){
     if (morphing) wasMorphing = true; else wasMorphing = false;
     var since = (now - settledAt)/1000;
 
-    if (!userMoved && !reduce && t < 2.4 && m === 0){
-      var pi = ease(Math.min(1, t/2.4));
-      rot.ry = introStart.ry + (target.ry - introStart.ry)*pi; rot.rx = introStart.rx + (target.rx - introStart.rx)*pi;
-    } else if (!dragging && view === 'globe'){
+    if (cine && t < INTRO && m === 0 && !dragging){
+      var rr, z;
+      if (t < 0.9){ rr = vO; z = Z0; }                                                       // 1. close on the origin
+      else if (t < 2.2){ var fl = easeIO((t-0.9)/1.3); rr = along(fl); z = Z0 + lift*Math.sin(Math.PI*fl); }   // 2. fly the arc
+      else { var g = easeIO(clamp((t-2.2)/1.2)), ve = path[path.length-1];                 // 3. pull back to you
+        rr = {ry:ve.ry + (target.ry - ve.ry)*g, rx:ve.rx + (target.rx - ve.rx)*g}; z = Z0 + (ZF - Z0)*g; }
+      rot.ry = rr.ry; rot.rx = rr.rx; camera.position.z = z;
+    } else if (cine && camera.position.z !== ZF){ camera.position.z = ZF; rot.ry = target.ry; rot.rx = target.rx; }
+    else if (!dragging && view === 'globe'){
       vel.ry *= 0.93; vel.rx *= 0.93;
       if (Math.abs(vel.ry) > 0.0002 || Math.abs(vel.rx) > 0.0002){ rot.ry += vel.ry; rot.rx = Math.max(-1.1, Math.min(1.1, rot.rx + vel.rx)); }
     }
@@ -337,19 +377,23 @@ function init(info){
     haloMat.uniforms.a.value = 1 - m; halo.visible = m < 0.99; body.visible = rim.visible = m < 0.99;
     plateMat.opacity = 0.55*m; gratMat.opacity = 0.07*m;
 
+    var zs = Math.pow((camera.position.z - 1)/(ZF - 1), 0.5);   // 1 when settled; smaller dots while the camera is close
+    land.mat.size = land.size*zs; edges.mat.size = edges.size*zs;
+    originDot.scale.setScalar(0.075*zs); if (servedDot) servedDot.scale.setScalar(0.085*zs); packet.scale.setScalar(0.05*zs);
     var oP = pos(ORIGIN.lat, ORIGIN.lon, 1.01, m); originDot.position.copy(oP);
     var eP = served ? pos(served.lat, served.lon, 1.002, m) : null; if (servedDot) servedDot.position.copy(eP);
 
     // arc: draw in on load, swap between the two shapes during a morph
     var drawP = reduce ? 1 : Math.max(0, Math.min(1, (t-1.6)/1.3)), hopPk = -1;
+    var arcK = cine ? easeIO(clamp((t-0.9)/1.3)) : ease(drawP);
     if (arcs){
       arcs.forEach(function(a, idx){
         var active = !morphing && ((idx === 0 && m === 0) || (idx === 1 && m === 1));
         a.m[0].visible = a.m[1].visible = active;
-        var k = active ? ease(Math.min(drawP, reduce ? 1 : Math.min(1, since/0.7))) : 0;
+        var k = active ? Math.min(arcK, reduce ? 1 : ease(Math.min(1, since/0.7))) : 0;
         a.core.setDrawRange(0, Math.floor(a.core.index.count*k/6)*6); a.glow.setDrawRange(0, Math.floor(a.glow.index.count*k/6)*6);
       });
-      var cyc = since < 3 ? (since-0.6)/2.0 : (t-3.0)/2.0, cur = arcs[m === 1 ? 1 : 0].curve;
+      var cyc = since < 3 ? (since-0.6)/2.0 : (t-(cine ? 3.6 : 3.0))/2.0, cur = arcs[m === 1 ? 1 : 0].curve;
       if (since < 3 && cyc > 1) cyc = 2;
       hopPk = -1;
       if (!reduce && !morphing && cyc > 0 && cyc < 2){
@@ -357,25 +401,33 @@ function init(info){
         if (u < 1.3){ var f = u/1.3; packet.position.copy(cur.getPoint(f)); packet.material.opacity = Math.sin(f*Math.PI); }
         else { packet.material.opacity = 0; hopPk = (u-1.3)/0.7; }
       }
+      else if (cine && t > 0.9 && t < 2.2 && !morphing){ packet.position.copy(cur.getPoint(arcK)); packet.material.opacity = 1; }   // rides the head of the arc
       else packet.material.opacity = 0;
     }
     // pulse ring at the serving edge
     if (eP){
       ring.position.copy(eP);
       if (m === 1) ring.quaternion.identity(); else ring.lookAt(eP.clone().multiplyScalar(2));
-      var rp = since < 4 ? (since-1.8)/1.1 : (t-4.4)/1.1;
+      var rp = since < 4 ? (since-1.8)/1.1 : (t-(cine ? 2.2 : 4.4))/1.1;
       if (since < 4 && rp > 1) rp = 3;
-      if (!reduce && !morphing && rp > 0 && rp < 3){ var f2 = rp % 1; ring.scale.setScalar(1 + f2*2.2); ring.material.opacity = (1-f2)*0.85; }
+      if (!reduce && !morphing && rp > 0 && rp < 3){ var f2 = rp % 1; ring.scale.setScalar((1 + f2*2.2)*zs); ring.material.opacity = (1-f2)*0.85; }
       else ring.material.opacity = 0;
     }
 
-    if (hop) drawHop(eP, reduce ? 1 : (since < 3 ? Math.max(0, Math.min(1, (since-0.7)/0.4)) : Math.max(0, Math.min(1, (t-2.9)/0.5))), morphing, hopPk, t);
-    if (eP) place(labE, eP, t > 3.0 && !morphing); else labE.style.opacity = 0;
-    place(labO, oP, t > 1.4 && !morphing);
-    if (t > 3.2) card.classList.add('show');
+    if (hop){
+      drawHop(eP, reduce ? 1 : (since < 3 ? clamp((since-0.7)/0.4) : cine ? clamp((t-2.6)/0.6) : clamp((t-2.9)/0.5)), morphing, hopPk, t);
+      if (info.ms != null){   // the round trip counts up as "You" comes into view
+        var shown = cine && t < 3.8 ? Math.round(info.ms*ease(clamp((t-3.2)/0.6))) : info.ms;
+        if (shown !== shownMs){ shownMs = shown; hop.lab.innerHTML = 'You · <b>' + shown + ' ms</b>'; }
+      }
+    }
+    if (eP) place(labE, eP, t > (cine ? 2.15 : 3.0) && !morphing); else labE.style.opacity = 0;
+    place(labO, oP, t > (cine ? 0.3 : 1.4) && !morphing);
+    if (t > (cine ? 3.0 : 3.2)) card.classList.add('show');
     renderer.render(scene, camera);
 
-    if (t > 7 && since > 3.5 && !dragging && !morphing && m === mTo && Math.abs(vel.ry) < 0.0002 && Math.abs(vel.rx) < 0.0002){ running = false; return; }
+    if (waiting){ running = false; return; }   // hold the first shot until it scrolls into view
+    if (t > (cine ? 8.5 : 7) && since > 3.5 && !dragging && !morphing && m === mTo && Math.abs(vel.ry) < 0.0002 && Math.abs(vel.rx) < 0.0002){ running = false; return; }
     requestAnimationFrame(frame);
   }
   function wake(){ if (!running){ running = true; requestAnimationFrame(frame); } }
