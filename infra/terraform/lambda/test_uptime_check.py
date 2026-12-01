@@ -115,3 +115,23 @@ def test_metrics_skip_cert_when_handshake_failed():
         uc.emit_metrics(r, NOW)
     doc = json.loads(buf.getvalue())
     assert "CertDaysLeft" not in doc
+
+
+def test_pages_checked_in_parallel_keep_their_order(monkeypatch):
+    import time as _t
+    paths = ["/", "/a.html", "/b.html", "/c.html", "/d.html", "/e.html"]
+    ok = {h: "x" for h in uc.REQUIRED_HEADERS}
+
+    def fake_check(path, timeout=10):
+        _t.sleep(0.2)   # six of these in a row would take 1.2 s
+        return (404 if path == "/c.html" else 200), 50, ok
+
+    monkeypatch.setattr(uc, "PATHS", paths)
+    monkeypatch.setattr(uc, "check_page", fake_check)
+    monkeypatch.setattr(uc, "cert_days_left", lambda: 90)
+    start = _t.perf_counter()
+    result = uc.run_checks()
+    assert _t.perf_counter() - start < 0.8
+    assert [p["path"] for p in result["pages"]] == paths
+    assert result["pages"][3]["status"] == 404
+    assert result["state"] == "degraded" and result["ok"] is False
