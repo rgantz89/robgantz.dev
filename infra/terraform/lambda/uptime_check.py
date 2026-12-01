@@ -10,6 +10,7 @@ Runs every 5 minutes from EventBridge. Each run:
 Standard library plus boto3 only, both of which the Lambda runtime provides.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
 import os
@@ -72,15 +73,19 @@ def cert_days_left(timeout=10):
 
 
 def run_checks():
-    pages = []
-    for path in PATHS:
-        status, ms, headers = check_page(path)
-        pages.append({
+    # Pages are checked in parallel so a slow or unreachable site can't push the
+    # run past the Lambda timeout (each request has its own 10 s limit).
+    with ThreadPoolExecutor(max_workers=len(PATHS)) as pool:
+        results = list(pool.map(check_page, PATHS))
+    pages = [
+        {
             "path": path,
             "status": status,
             "ms": ms,
             "headersOk": all(h in headers for h in REQUIRED_HEADERS),
-        })
+        }
+        for path, (status, ms, headers) in zip(PATHS, results)
+    ]
     home = pages[0]
     all_ok = all(p["status"] == 200 for p in pages)
     headers_ok = all(p["headersOk"] for p in pages if p["status"] == 200) and home["status"] == 200

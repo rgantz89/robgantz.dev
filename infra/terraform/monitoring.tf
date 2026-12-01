@@ -104,7 +104,7 @@ resource "aws_lambda_function" "uptime" {
   environment {
     variables = {
       SITE_DOMAIN   = var.site_domain
-      CHECK_PATHS   = "/,/change-governance.html,/ops-dashboards-aws.html"
+      CHECK_PATHS   = "/,/change-governance.html,/ops-dashboards-aws.html,/infrastructure-as-code.html,/change-risk-playground.html,/status.html"
       TABLE_NAME    = aws_dynamodb_table.uptime.name
       STATUS_BUCKET = aws_s3_bucket.site.id
       STATUS_KEY    = local.status_key
