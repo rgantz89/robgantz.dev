@@ -252,6 +252,8 @@ function init(info){
   function resize(){ var w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w, h, false); camera.aspect=w/h; camera.updateProjectionMatrix();
     mapY = getComputedStyle(document.getElementById('g-card')).position === 'absolute' ? 0.36 : 0; }
   window.addEventListener('resize', function(){ resize(); wake(); }); resize();
+  // the stage can also move or change size without a window resize (fonts loading, text reflowing above it)
+  if ('ResizeObserver' in window) new ResizeObserver(function(){ resize(); wake(); }).observe(stage);
 
   // --- Labels and hover tooltip ---
   var labO = document.getElementById('g-lab-origin'), labE = document.getElementById('g-lab-edge'), card = document.getElementById('g-card');
