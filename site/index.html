@@ -411,20 +411,45 @@ body.on-landing .site-hdr:focus-within{transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.site-hdr{transition:none}}
 
 /* --- 60-second version --- */
-.tl-card{position:relative;padding:clamp(22px,3.4vw,32px);border-radius:22px;border:1px solid #1C3150;background:radial-gradient(520px circle at 0% 0%,rgba(34,211,238,.08),transparent 60%),linear-gradient(180deg,#0F1D31 0%,#0A1525 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 60px -30px rgba(0,0,0,.8)}
-.tl-k{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#22D3EE}
+.tl-card{position:relative;overflow:hidden;padding:clamp(22px,3.4vw,36px);border-radius:26px;border:1px solid #1C3150;background:linear-gradient(180deg,#0F1D31 0%,#0A1525 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 70px -34px rgba(0,0,0,.85)}
+.tl-card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.7) 30%,rgba(96,165,250,.6) 70%,transparent)}
+.tl-glow{position:absolute;border-radius:50%;pointer-events:none}
+.tl-glow-a{right:-120px;top:-160px;width:440px;height:440px;background:radial-gradient(closest-side,rgba(34,211,238,.16),rgba(34,211,238,0))}
+.tl-glow-b{left:-140px;bottom:-200px;width:420px;height:420px;background:radial-gradient(closest-side,rgba(96,165,250,.10),rgba(96,165,250,0))}
+.tl-head{position:relative}
+.tl-k{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.06);font-family:'Geist Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#22D3EE}
 .tl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tl-rows{margin:18px 0 0;display:grid;gap:0}
-.tl-rows > div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-top:1px solid #16273F}
-.tl-rows > div:first-child{border-top:0;padding-top:6px}
-.tl-rows dt{font-family:'Geist Mono',monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#8597AC;padding-top:3px}
-.tl-rows dd{margin:0;font-size:clamp(1rem,1.5vw,1.125rem);line-height:1.55;color:#E6EDF5}
-.tl-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
+.tl-grid{position:relative;margin:22px 0 0;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px}
+.tl-cell{display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2.2vw,24px);border-radius:18px;border:1px solid #1A2E48;background:rgba(9,20,38,.55)}
+.tl-cell dt{display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#8597AC}
+.tl-ic{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#22D3EE;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2)}
+.tl-cell dd{margin:0;display:flex;flex-direction:column;gap:12px;font-size:clamp(1rem,1.35vw,1.0625rem);line-height:1.55;color:#E6EDF5}
+.tl-proof{border-color:rgba(34,211,238,.32);background:radial-gradient(360px circle at 100% 0%,rgba(34,211,238,.12),transparent 65%),rgba(9,20,38,.7);box-shadow:0 22px 50px -30px rgba(34,211,238,.55)}
+.tl-stat{display:flex;align-items:baseline;gap:4px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.tl-stat .gtext{font-size:clamp(3rem,5.4vw,4.25rem)}
+.tl-of{font-size:clamp(1.4rem,2.4vw,1.9rem);color:#5E7690}
+.tl-bar{display:block;height:6px;border-radius:999px;background:#13243B;overflow:hidden}
+.tl-bar i{display:block;height:100%;width:61.4%;border-radius:inherit;background:linear-gradient(90deg,#22D3EE,#60A5FA);transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .35s}
+.reveal.in .tl-bar i{transform:scaleX(1)}
+.tl-cap{font-size:.9375rem;color:#9FB0C3;line-height:1.5}
+.tl-sub{padding-top:12px;border-top:1px solid #16273F;font-size:.9375rem;color:#C9D6E3;line-height:1.5}
+.tl-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tl-cell dd{flex:1}
+.tl-flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:auto}
+.tl-flow .st{display:inline-flex;align-items:center;gap:4px}
+.tl-flow svg{width:12px}
+.tl-flow b{font-family:'Geist Mono',monospace;font-size:.6875rem;font-weight:400;padding:4px 7px;white-space:nowrap;border-radius:8px;background:#13243B;border:1px solid #1A2F4A;color:#C9D6E3}
+.tl-flow b.on{color:#04121F;background:linear-gradient(180deg,#67E8F9,#22D3EE);border-color:transparent;font-weight:600}
+.tl-tags span{font-family:'Geist Mono',monospace;font-size:.75rem;padding:5px 10px;border-radius:8px;background:#13243B;border:1px solid #1A2F4A;color:#A5F3FC}
+.tl-cta{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
 .tl-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #2A4060;color:#E6EDF5;text-decoration:none;font-weight:500;font-size:.9375rem}
-.tl-btn-p{background:#22D3EE;border-color:#22D3EE;color:#04121F;font-weight:600}
+.tl-btn:hover{border-color:#3A5A84;background:rgba(19,36,59,.5)}
+.tl-btn-p{background:#22D3EE;border-color:#22D3EE;color:#04121F;font-weight:600;box-shadow:0 12px 30px -12px rgba(34,211,238,.7)}
+.tl-btn-p:hover{background:#67E8F9;border-color:#67E8F9}
 .tl-link{color:#67E8F9;text-decoration:none;font-weight:500;font-size:.9375rem;margin-left:4px}
 .tl-btn:focus-visible,.tl-link:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
-@media (max-width:640px){.tl-rows > div{grid-template-columns:1fr;gap:4px}}
+@media (max-width:900px){.tl-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tl-bar i{transition:none;transform:none}}
 
 
 /* --- Page transitions (browsers that support cross-document View Transitions) --- */
@@ -529,14 +554,33 @@ body.on-landing .site-hdr:focus-within{transform:none;opacity:1}
     </section>
     <section id="tldr" aria-labelledby="tldr-h" style="max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 64px) clamp(16px, 4vw, 24px) 0">
       <div class="reveal tl-card spot">
+        <div class="tl-glow tl-glow-a" aria-hidden="true"></div><div class="tl-glow tl-glow-b" aria-hidden="true"></div>
         <div class="tl-head">
           <span class="tl-k"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>The 60-second version</span>
           <h2 id="tldr-h" class="tl-sr">The 60-second version</h2>
         </div>
-        <dl class="tl-rows">
-          <div><dt>What I do</dt><dd>I build and run the automation that screens network changes before they cause outages, and I run this site on AWS the same way.</dd></div>
-          <div><dt>Best proof</dt><dd>My platform replaced a manual pre-approval review across hundreds of changes a day. Replaying 101 past change-caused outages, it flagged the missed network in 62.</dd></div>
-          <div><dt>What's next</dt><dd>Reliability and platform engineering: the same work, at a bigger scale.</dd></div>
+        <dl class="tl-grid">
+          <div class="tl-cell">
+            <dt><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>What I do</dt>
+            <dd>I build and run the automation that screens network changes before they cause outages, and I run this site on AWS the same way.
+              <span class="tl-flow" aria-label="Each change ticket runs through 35 checks and lands in a ranked queue"><span class="st"><b>Ticket</b></span><span class="st"><svg viewBox="0 0 16 8" width="16" height="8" aria-hidden="true"><path d="M1 4h12M10 1l3 3-3 3" fill="none" stroke="#3E6A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>35 checks</b></span><span class="st"><svg viewBox="0 0 16 8" width="16" height="8" aria-hidden="true"><path d="M1 4h12M10 1l3 3-3 3" fill="none" stroke="#3E6A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="on">Ranked queue</b></span></span>
+            </dd>
+          </div>
+          <div class="tl-cell tl-proof">
+            <dt><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Best proof</dt>
+            <dd>
+              <span class="tl-stat"><span class="gtext">62</span><span class="tl-of">/101</span></span>
+              <span class="tl-bar" aria-hidden="true"><i></i></span>
+              <span class="tl-cap">past change-caused outages where, on replay, it flagged the network the ticket missed</span>
+              <span class="tl-sub">It replaced a manual pre-approval review across hundreds of changes a day.</span>
+            </dd>
+          </div>
+          <div class="tl-cell">
+            <dt><span class="tl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>What's next</dt>
+            <dd>Reliability and platform engineering: the same work, at a bigger scale.
+              <span class="tl-tags"><span>Reliability</span><span>Platform</span><span>Automation</span></span>
+            </dd>
+          </div>
         </dl>
         <div class="tl-cta">
           <a href="resume.pdf" class="tl-btn tl-btn-p" data-goatcounter-click="resume-download" data-goatcounter-title="Resume download">Download resume</a>
